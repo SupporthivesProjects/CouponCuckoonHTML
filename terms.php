@@ -1,58 +1,58 @@
 <?php include 'includes/header.php'; ?>
-  <section class="lg-head gg-paper" aria-labelledby="lg-title">
-    <div class="lg-head__stack">
-      <h1 class="gg-h1" id="lg-title" data-reveal="lines">Terms of use.</h1>
-      <p class="gg-label-s" data-reveal>Last updated 11 Dec 2026</p>
-    </div>
-  </section>
-
-  <section class="lg-body gg-white" aria-label="Terms of use">
-    <div class="lg-col">
-      <article class="lg-clause">
-        <h2 class="lg-clause__head" data-reveal><span class="gg-label-num lg-clause__n">01</span><span class="gg-h4">Who we are.</span></h2>
-        <div class="lg-clause__text" data-reveal>
-          <p class="gg-body">GifterGateway sells digital gift cards for less than their face value and buys back gift cards people do not plan to use. We are based at 14 Birch Lane, Bristol BS1 4DJ, United Kingdom.</p>
-        </div>
-      </article>
-      <article class="lg-clause">
-        <h2 class="lg-clause__head" data-reveal><span class="gg-label-num lg-clause__n">02</span><span class="gg-h4">Buying a gift card.</span></h2>
-        <div class="lg-clause__text" data-reveal>
-          <p class="gg-body">Each card shows its face value, in the currency it is issued in, and the price you pay. The price shows in the currency you choose, and it is the price you pay at checkout.</p>
-          <p class="gg-body">You need an account to buy. Payment is taken by our secure payment provider and we never see your card details. Once your payment is confirmed we email the card and keep a copy in your account.</p>
-        </div>
-      </article>
-      <article class="lg-clause">
-        <h2 class="lg-clause__head" data-reveal><span class="gg-label-num lg-clause__n">03</span><span class="gg-h4">Sending a card as a gift.</span></h2>
-        <div class="lg-clause__text" data-reveal>
-          <p class="gg-body">When you buy a card as a gift you give us the name and email of the person it is for. We use these details only to deliver the card and your message. Please check the email address carefully before you pay.</p>
-        </div>
-      </article>
-      <article class="lg-clause">
-        <h2 class="lg-clause__head" data-reveal><span class="gg-label-num lg-clause__n">04</span><span class="gg-h4">Selling a card to us.</span></h2>
-        <div class="lg-clause__text" data-reveal>
-          <p class="gg-body">You tell us about the card you want to sell and the price you are asking. We check the card and reply by email with an offer. You are free to accept or decline it.</p>
-          <p class="gg-body">The next steps for an accepted offer are explained in our email.</p>
-        </div>
-      </article>
-      <article class="lg-clause">
-        <h2 class="lg-clause__head" data-reveal><span class="gg-label-num lg-clause__n">05</span><span class="gg-h4">Your account.</span></h2>
-        <div class="lg-clause__text" data-reveal>
-          <p class="gg-body">Keep your password to yourself. You can update your details or your password at any time from your account.</p>
-        </div>
-      </article>
-      <article class="lg-clause">
-        <h2 class="lg-clause__head" data-reveal><span class="gg-label-num lg-clause__n">06</span><span class="gg-h4">Changes to these terms.</span></h2>
-        <div class="lg-clause__text" data-reveal>
-          <p class="gg-body">We may update these terms from time to time. The date at the top of this page shows when they last changed.</p>
-        </div>
-      </article>
-      <article class="lg-clause">
-        <h2 class="lg-clause__head" data-reveal><span class="gg-label-num lg-clause__n">07</span><span class="gg-h4">Get in touch.</span></h2>
-        <div class="lg-clause__text" data-reveal>
-          <p class="gg-body">Questions about these terms are welcome. Write to us from the <a class="lg-link" href="contact.html">contact page</a> and we reply by email.</p>
-        </div>
-      </article>
-    </div>
-  </section>
+<section class="l-head" data-tone="light" data-in aria-labelledby="legal-t">
+  <h1 class="h1 ln" id="legal-t">
+    <span>Terms and conditions</span>
+  </h1>
+  <p class="b-l date fx" style="--d:.2s">Last updated 15 December 2026</p>
+  <nav class="l-tabs fx" style="--d:.3s" aria-label="Legal pages">
+    <a class="lbl-r" href="terms.php" aria-current="page">Terms and conditions</a>
+    <a class="lbl-r" href="privacy.php">Privacy policy</a>
+    <a class="lbl-r" href="cookie-policy.php">Cookie policy</a>
+  </nav>
+</section>
+<article class="l-text" data-tone="light" aria-labelledby="legal-t">
+  <div class="l-col">
+    <section class="fx" data-in style="--d:0.10s">
+      <h2 class="h6">Who we are</h2>
+      <p>CouponCuckoon.Co buys and sells digital gift cards. Our address is 20 Example Street, London, EC1A 1BB, and our email is <a class="ul-l" href="mailto:hello@couponcuckoon.co">hello@couponcuckoon.co</a>. In these terms “we” means CouponCuckoon and “you” means the user. </p>
+    </section>
+    <section class="fx" data-in style="--d:0.10s">
+      <h2 class="h6">Buying a gift card</h2>
+      <p>Every gift card has a card value, which is what it can be spent for, and our price, which is what you pay us. Both are shown before you order. Your order is accepted when we email you an order number.</p>
+    </section>
+    <section class="fx" data-in style="--d:0.10s">
+      <h2 class="h6">Your account</h2>
+      <p>You need an account to pay. Keep your password to yourself and tell us if you think someone else has it. Please give us your own name and an email address that you can open and read.</p>
+    </section>
+    <section class="fx" data-in style="--d:0.00s">
+      <h2 class="h6">Paying</h2>
+      <p>Payment is taken by our payment provider on its own page, by Visa or Mastercard. We never see or keep your card number. If a discount code is applied, it comes off the total shown at checkout and cannot be swapped for money.</p>
+    </section>
+    <section class="fx" data-in style="--d:0.00s">
+      <h2 class="h6">Receiving your gift card</h2>
+      <p>Gift cards are digital. We send the code by email to the address you give us for each card, so check the spelling before you pay. Anyone who has the code can spend it. Please look after it in the same way as you would look after money.</p>
+    </section>
+    <section class="fx" data-in style="--d:0.00s">
+      <h2 class="h6">Using your gift card</h2>
+      <p>The card is issued by the shop named on it and is spent under that shop’s own terms, including any end date and what it can be used for. We sell the card to you, but we do not run the shop and we are not responsible for what it sells.</p>
+    </section>
+    <section class="fx" data-in style="--d:0.00s">
+      <h2 class="h6">Changing your mind</h2>
+      <p>If something is wrong with your gift card, write to us with your order number. Once a code has been sent it can be spent, so we may not be able to take it back. Nothing in these terms takes away your legal rights.</p>
+    </section>
+    <section class="fx" data-in style="--d:0.00s">
+      <h2 class="h6">Selling us a gift card</h2>
+      <p>When you send us a sell request, you confirm that the card is yours to sell and that what you tell us about it is right. Our reply is an offer, and you are free to decline it. If you accept, the card becomes ours and you must not spend it.</p>
+    </section>
+    <section class="fx" data-in style="--d:0.00s">
+      <h2 class="h6">What we are responsible for</h2>
+      <p>We are responsible for the loss you suffer if we break these terms, where that loss could have been expected. We are not responsible for loss caused by someone using a code that you have shared, or by a wrongly typed email.</p>
+    </section>
+    <section class="fx" data-in style="--d:0.00s">
+      <h2 class="h6">Changes and the law</h2>
+      <p>We may update these terms, and the version that is on this page when you place an order is the one that applies to that order. The terms are governed by the law of England and Wales.</p>
+    </section>
+  </div>
+</article>
 
 <?php include 'includes/footer.php'; ?>

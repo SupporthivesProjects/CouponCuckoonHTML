@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice | CouponCuckoon</title>
+<meta name="description" content="Your CouponCuckoon invoice, one A4 page to print or save as a PDF.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+<script>(function (d) { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; if ('onpagereveal' in window && location.protocol !== 'file:') { var s = d.createElement('style'); s.textContent = '@view-transition{navigation:auto}'; d.head.appendChild(s); } else d.documentElement.classList.add('fade'); })(document);</script>
+<style>
+/* one A4 sheet, drawn in points so it prints at the size it was designed */
+@page{size:A4;margin:0}
+html{scrollbar-gutter:auto}
+body{background:#d9d7d4;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.desk{min-height:100vh;padding:72px 16px;display:flex;justify-content:center}
+.tools{position:absolute;top:16px;right:16px;z-index:5;display:flex;gap:12px}
+.sheet{width:210mm;height:297mm;flex:none;overflow:hidden;background:#fff;color:var(--black);padding:48pt;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 24px 60px -20px rgba(16,16,16,.35)}
+
+.logo svg{width:194.993pt;height:auto;fill:var(--black)}
+.sheet h1{padding:56pt 0 32pt;font:500 64pt/1.1 var(--cond);letter-spacing:.01em;text-transform:uppercase;white-space:nowrap}
+.lab{font:500 11pt/1.3 var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--stone)}
+.txt{font:400 10pt/1.6 var(--sans)}
+.parties{display:flex;gap:24pt;padding:16pt 0 32pt;border-top:1px solid var(--black)}
+.parties>div{display:flex;flex-direction:column;gap:8pt}
+.parties>div:nth-child(-n+2){width:125pt;flex:none}
+.parties>div:last-child{flex:1;min-width:0}
+
+table{width:100%;border-collapse:collapse}
+th,td{padding:8pt 0;text-align:right;vertical-align:top;border-top:1px solid var(--border)}
+th:first-child,td:first-child{text-align:left}
+th+th,td+td{width:96pt}
+thead th{padding:0 0 8pt;border-top:0;font-weight:500}
+tbody td{font:500 18pt/1.2 var(--cond);letter-spacing:.02em;text-transform:uppercase}
+tbody td:first-child p{font:400 10pt/1.6 var(--sans);letter-spacing:0;text-transform:none;color:var(--stone);margin-top:2pt}
+tbody td.s,tfoot td.s{color:var(--oxblood)}
+tfoot td{font:400 10pt/1.6 var(--sans)}
+tfoot td:first-child{color:var(--stone)}
+
+.total{position:relative;width:499pt;height:128pt;flex:none}
+.total svg{position:absolute;top:0;height:128pt}
+.total .card{left:0;width:388pt}
+.total .saving{left:373pt;width:126pt}
+.total .a,.total .b{position:absolute;display:flex;flex-direction:column;gap:2pt;font-family:var(--cond);font-weight:500;text-transform:uppercase;white-space:nowrap}
+.total .a{left:24pt;bottom:16pt;color:#fff}
+.total .b{right:24pt;bottom:21pt;align-items:flex-end;text-align:right;color:var(--black)}
+.total .a span:first-child,.total .b span:first-child{font-size:11pt;line-height:1.3;letter-spacing:.08em}
+.total .a span+span{font-size:48pt;line-height:1.1}
+.total .b span+span{font-size:28pt;line-height:1.1}
+
+@media (max-width:760px){.desk{padding:88px 16px 40px}}
+@media print{
+  html,body{background:#fff}
+  html.fade body{opacity:1!important}
+  .tools{display:none!important}
+  .desk{display:block;min-height:0;padding:0}
+  .scale{zoom:1!important}
+  .sheet{box-shadow:none;margin:0}
+}
+</style>
+</head>
+<body data-page="invoice" data-chrome="none">
+<main class="desk">
+  <div class="tools"><a class="btn quiet" href="orders.html">Back to my orders</a><button class="btn" type="button" id="print">Print</button></div>
+  <div class="scale" id="scale">
+    <article class="sheet" aria-labelledby="inv-t">
+      <div>
+        <div class="logo" id="logo"></div>
+        <h1 id="inv-t">Invoice</h1>
+        <div class="parties">
+          <div><p class="lab">Issued</p><p class="txt" id="issued"></p></div>
+          <div><p class="lab">Billed to</p><p class="txt" id="billed"></p></div>
+          <div><p class="lab">From</p><div class="txt"><p>CouponCuckoon.Co</p><p>20 Example Street, London, EC1A 1BB</p><p>hello@couponcuckoon.co</p></div></div>
+        </div>
+        <table>
+          <thead><tr><th class="lab" scope="col">Gift card</th><th class="lab" scope="col">Card value</th><th class="lab" scope="col">You pay</th><th class="lab" scope="col">You save</th></tr></thead>
+          <tbody id="lines"></tbody>
+          <tfoot id="sums"></tfoot>
+        </table>
+      </div>
+      <div class="total">
+        <svg class="card" viewBox="0 0 388 128" preserveAspectRatio="none" aria-hidden="true"><path d="M8 0H388L361 128H8C3.6 128 0 124.4 0 120V8C0 3.6 3.6 0 8 0Z" fill="#6B1A29"/></svg>
+        <svg class="saving" viewBox="0 0 126 128" preserveAspectRatio="none" aria-hidden="true"><path d="M27 0H118C122.4 0 126 3.6 126 8V120C126 124.4 122.4 128 118 128H0L27 0Z" fill="#E2BE84"/></svg>
+        <p class="a"><span>Total</span><span id="t-today"></span></p>
+        <p class="b"><span>You saved</span><span id="t-saved"></span></p>
+      </div>
+    </article>
+  </div>
+</main>
+<script src="assets/catalogue.js"></script>
+<script src="assets/logos.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  var C = window.CC, $ = C.$, esc = C.esc;
+  var GAP = 32;
+
+  // any order on the account; an unknown number falls back to the latest. A paid order keeps its own currency
+  var o = C.order(String(C.query.get('order') || '').toUpperCase()) || C.order(C.ORDER_NO);
+  var cur = o.cur, t = C.totals(o.lines, cur, o.code), m = function (n) { return C.money(n, cur); };
+
+  document.title = 'Invoice ' + o.no + ' | CouponCuckoon';
+  $('#logo').innerHTML = C.wordmark();
+  $('#inv-t').textContent = 'Invoice ' + o.no;
+  $('#issued').textContent = o.date;
+  $('#billed').textContent = (C.auth() || C.ACCOUNT).name || C.ACCOUNT.name;
+
+  $('#lines').innerHTML = o.lines.map(function (l) {
+    var card = C.card(l.code), f = C.lineFigures(l, cur);
+    var who = l.mode === 'gift' ? 'A gift for ' + esc((l.to || {}).name || '') : 'For you';
+    return '<tr><td>' + esc(C.cardName(card)) + ' gift card<p>' + who + '</p></td><td>' + C.cardValue(card) + '</td><td>' + m(f.pay) + '</td><td class="s">' + m(f.save) + '</td></tr>';
+  }).join('');
+  $('#sums').innerHTML = '<tr><td>Subtotal</td><td>' + m(t.value) + '</td><td>' + m(t.pay) + '</td><td class="s">' + m(t.save) + '</td></tr>' +
+    (t.code ? '<tr><td>Code ' + esc(t.code) + ' takes off</td><td></td><td>' + m(t.off) + '</td><td class="s">' + m(t.off) + '</td></tr>' : '');
+  $('#t-today').textContent = m(t.today);
+  $('#t-saved').textContent = m(t.saveAll);
+
+  // on a narrow screen the sheet shrinks to fit; print always takes it at full size
+  var scale = $('#scale'), sheet = $('.sheet', scale);
+  function fit() { scale.style.zoom = Math.min(1, (document.documentElement.clientWidth - GAP) / sheet.offsetWidth); }
+  addEventListener('resize', fit); fit();
+  $('#print').addEventListener('click', function () { print(); });
+})();
+</script>
+</body>
+</html>
