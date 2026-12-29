@@ -17,13 +17,13 @@ QA - Parth/Shailesh<br>
 
 | Team Member | Assigned Pages / Responsibilities | Email Template | No of Page |
 |---|---|---|---|
-| Vijay | Header, Footer, Terms, Privacy, Error,cookies ,All modal & Popup |  | 4 |
-| Rahul | HomePage,fix home Motion and interaction,All modal & Popup |  | 1 |
-| Dhiraj | GiftCard Individual, Sell GiftCard, Our Story,All modal & Popup | | 3 |
-| Tirthak | Store, FAQ, All modal & Popup |  | 2 |
-| Saakshi C | Cart, Checkout, Checkout Success/Failed, All modal & Popup. |  |  4 |
-| Sakshi K | Dashboard, Contact,  All modal & Popup |  | 2 |
-| Diksha | Login, Register, Reset, Forgot, All modal & Popup. | Email Template  | 4 |
+| Vijay | Header, Footer, Terms, Privacy, Error,cookies,cookies Modal, ,All modal & Popup |  | 4 |
+| Dhiraj | home,about,All modal & Popup |  | 2 |
+| Rahul | Store,gift card individual,filter side bar,All modal & Popup | | 2 |
+| Tirthak | Contact,sell, FAQ,Contact Pop ,All modal & Popup |  | 3 |
+| Saakshi K | Bag/Cart, Checkout, Checkout Success/Failed, All modal & Popup. |  |  4 |
+| Sakshi C | Dashboard, Dashboard pop , All modal & Popup | Email Templates | 2 |
+| Diksha | Login, Register, Reset, Forgot, login pop , All modal & Popup. |  | 4 |
 
 
 ## Common Project CouponCuckoon Responsibilities
@@ -39,7 +39,7 @@ QA - Parth/Shailesh<br>
 
 # Email Template
 
-Diksha: Invoice / Email Templates.
+Sakshi C: Invoice / Email Templates.
 
 # Figma
 figma copy-version:- https://www.figma.com/design/2l0yHQSeCGrhTiyVrZfG5J/AD608---RD-GiftCards---CouponCuckoon.Co--Copy-?t=RBg0e1nSLqOwqO9L-0
