@@ -1,8 +1,8 @@
 # CouponCuckoon
 
 TimeLine full day<br>
-Start Date : 29/12/2026<br>
-End Date : 20/12/2026 (EOD)<br>
+Start Date : 30/12/2026<br>
+End Date : 31/12/2026 (EOD)<br>
 
 # Developer Team
 Developer Team:Vijay,Rahul,Dhiraj,Saakshi-C,Saakshi-K,Tirthak,Diksha<br>
