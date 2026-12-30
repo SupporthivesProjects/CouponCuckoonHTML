@@ -459,4 +459,138 @@
     </nav>
   </section>
 </div>
+<div class="pop fdr" id="filter" role="dialog" aria-modal="true" aria-labelledby="filter-t">
+  <div class="card">
+    <div class="top">
+      <h2 class="h4" id="filter-t">Filter</h2>
+    </div>
+    <div class="fbody">
+      <fieldset id="f-region">
+        <legend>Region</legend>
+        <p class="b-s muted">The currency on the card sets its region. Pick one or several.</p>
+        <div class="frows">
+          <label class="tick fo">
+            <input type="checkbox" name="region" value="">
+            <i aria-hidden="true"></i>
+            <span>All regions</span>
+          </label>
+          <label class="tick fo">
+            <input type="checkbox" name="region" value="GBP">
+            <i aria-hidden="true"></i>
+            <span>United Kingdom</span>
+            <em>GBP £</em>
+          </label>
+          <label class="tick fo">
+            <input type="checkbox" name="region" value="EUR">
+            <i aria-hidden="true"></i>
+            <span>Eurozone</span>
+            <em>EUR €</em>
+          </label>
+          <label class="tick fo">
+            <input type="checkbox" name="region" value="USD">
+            <i aria-hidden="true"></i>
+            <span>United States</span>
+            <em>USD $</em>
+          </label>
+          <label class="tick fo">
+            <input type="checkbox" name="region" value="AUD">
+            <i aria-hidden="true"></i>
+            <span>Australia</span>
+            <em>AUD A$</em>
+          </label>
+          <label class="tick fo">
+            <input type="checkbox" name="region" value="CAD">
+            <i aria-hidden="true"></i>
+            <span>Canada</span>
+            <em>CAD C$</em>
+          </label>
+        </div>
+      </fieldset>
+      <fieldset id="f-cat">
+        <legend>Category</legend>
+        <div class="fcols">
+          <label class="tick fo one">
+            <input type="radio" name="category" value="All">
+            <i aria-hidden="true"></i>
+            <span>All</span>
+          </label>
+          <label class="tick fo one">
+            <input type="radio" name="category" value="Fashion">
+            <i aria-hidden="true"></i>
+            <span>Fashion</span>
+          </label>
+          <label class="tick fo one">
+            <input type="radio" name="category" value="Health and beauty">
+            <i aria-hidden="true"></i>
+            <span>Health and beauty</span>
+          </label>
+          <label class="tick fo one">
+            <input type="radio" name="category" value="Restaurants and bars">
+            <i aria-hidden="true"></i>
+            <span>Restaurants and bars</span>
+          </label>
+          <label class="tick fo one">
+            <input type="radio" name="category" value="Food and drink">
+            <i aria-hidden="true"></i>
+            <span>Food and drink</span>
+          </label>
+          <label class="tick fo one">
+            <input type="radio" name="category" value="Home and garden">
+            <i aria-hidden="true"></i>
+            <span>Home and garden</span>
+          </label>
+          <label class="tick fo one">
+            <input type="radio" name="category" value="Sport and outdoors">
+            <i aria-hidden="true"></i>
+            <span>Sport and outdoors</span>
+          </label>
+          <label class="tick fo one">
+            <input type="radio" name="category" value="Kids and toys">
+            <i aria-hidden="true"></i>
+            <span>Kids and toys</span>
+          </label>
+          <label class="tick fo one">
+            <input type="radio" name="category" value="Gifts">
+            <i aria-hidden="true"></i>
+            <span>Gifts</span>
+          </label>
+          <label class="tick fo one">
+            <input type="radio" name="category" value="More/Leisure">
+            <i aria-hidden="true"></i>
+            <span>Leisure</span>
+          </label>
+          <label class="tick fo one">
+            <input type="radio" name="category" value="More/Technology and Electrical">
+            <i aria-hidden="true"></i>
+            <span>Technology</span>
+          </label>
+          <label class="tick fo one">
+            <input type="radio" name="category" value="More/Music, Books, Games and Movies">
+            <i aria-hidden="true"></i>
+            <span>Music and games</span>
+          </label>
+          <label class="tick fo one">
+            <input type="radio" name="category" value="More/Travel">
+            <i aria-hidden="true"></i>
+            <span>Travel</span>
+          </label>
+          <label class="tick fo one">
+            <input type="radio" name="category" value="More/General">
+            <i aria-hidden="true"></i>
+            <span>General</span>
+          </label>
+        </div>
+      </fieldset>
+    </div>
+    <div class="ffoot">
+      <button class="btn light" type="button" id="filter-clear">Clear all</button>
+      <button class="btn" type="button" id="filter-show" data-close="">Show gift cards</button>
+    </div>
+    <button class="x" type="button" data-close="" aria-label="Close">
+      <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M6.5 6.5l13 13M19.5 6.5l-13 13"></path>
+      </svg>
+    </button>
+  </div>
+</div>
 <?php include 'includes/footer.php'; ?>
