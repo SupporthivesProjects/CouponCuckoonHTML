@@ -27,6 +27,12 @@
 .nobordert {
     border-radius: 0px!important;
 }
+.dif_stylest {
+        display: flex!important;
+    justify-content: space-between!important;
+    gap: 40px!important;
+    padding: calc(104 * var(--u)) var(--gut)!important;
+}
 @media only screen and (max-width: 700px) {
     .mobile_nonet {
         display: none;
@@ -42,7 +48,10 @@
         padding: 0px!important;
         gap: 0px!important;
     }
-
+    .dif_stylest {
+        gap: 24px!important;
+        padding: 56px 24px!important;
+    }
 }
 
 @media only screen and (min-width: 780px) and (max-width:991px) {}
