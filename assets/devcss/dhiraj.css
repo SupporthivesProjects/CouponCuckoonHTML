@@ -33,3 +33,1711 @@ box-shadow: 0 8.35px 20.87px 0 rgba(0, 0, 0, 0.16);
 .gc-preview{
     top: 0 !important;
 }
+
+
+/* This file loads on every page after the shared pages.css and Bootstrap, where other pages use the same
+   class names (.hero, .stage, .pic, .spec, .row). These rules switch those off inside Home and About only. */
+html:has(#top, #about-page) {
+  overflow-x: visible;
+}
+body:has(#top, #about-page) {
+  overflow-x: clip;
+}
+body :where(#top, #about-page) section {
+  position: static;
+  overflow: visible;
+  z-index: auto;
+}
+body :where(#top, #about-page) :is(img, svg, video) {
+  max-width: none;
+  vertical-align: baseline;
+}
+body :where(#top, #about-page) hr {
+  margin: 0;
+  opacity: 1;
+}
+body :where(#top, #about-page) :is(dl, dd) {
+  margin-bottom: 0;
+}
+body :where(#top, #about-page) dt {
+  font-weight: inherit;
+}
+body :where(#top, #about-page) .ln {
+  margin-bottom: -.14em;
+}
+:where(#top, #about-page) .btn {
+  --bs-btn-hover-bg: var(--black);
+  --bs-btn-active-bg: var(--black);
+  --bs-btn-active-color: #fff;
+  --bs-btn-focus-box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  text-align: inherit;
+  vertical-align: baseline;
+  user-select: auto;
+}
+:where(#top, #about-page) .btn.white {
+  --bs-btn-hover-bg: #fff;
+  --bs-btn-active-bg: #fff;
+}
+:where(#top, #about-page) .btn.quiet {
+  --bs-btn-hover-bg: var(--charcoal);
+  --bs-btn-active-bg: var(--charcoal);
+}
+:where(#top, #about-page) .btn:focus-visible {
+  outline: 2px solid currentColor;
+}
+:where(#top, #about-page) .pic {
+  position: static;
+  height: auto;
+  overflow: visible;
+  background: none;
+}
+:where(#top, #about-page) .pic::after {
+  content: none;
+  pointer-events: auto;
+}
+:where(#top, #about-page) .pic img {
+  object-position: 50% 50%;
+}
+:where(#top) .hero {
+  overflow: visible;
+  background: none;
+}
+:where(#top) .hero .t {
+  gap: 12px;
+}
+:where(#top) .hero .t p {
+  width: calc(540 * var(--u));
+  min-width: min(440px,100%);
+}
+@media (max-width:760px) {
+  :where(#top) .hero .t p {
+    width: auto;
+    min-width: 0;
+  }
+}
+:where(#top) .stage {
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+  color: inherit;
+}
+:where(#top) .pair {
+  position: static;
+  flex: 0 1 auto;
+  width: auto;
+  height: auto;
+  container-type: normal;
+}
+:where(#top) .mrow {
+  margin-left: 0;
+  margin-right: 0;
+  padding: 0;
+  overflow: visible;
+  scroll-snap-type: none;
+  scroll-padding: auto;
+}
+:where(#top) .list {
+  border: 0;
+}
+:where(#top) .steps {
+  align-items: normal;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+  color: inherit;
+  white-space: normal;
+}
+:where(#top) .mark {
+  padding: 0;
+  background: none;
+  color: inherit;
+}
+:where(#about-page) .pic .par {
+  inset: -9% 0;
+}
+:where(#about-page) .pic .par img {
+  transform: none;
+  transition: opacity .9s var(--soft);
+}
+:where(#about-page) .shop {
+  position: static;
+  padding: 0;
+}
+:where(#about-page) .spec {
+  font: inherit;
+  text-transform: none;
+}
+:where(#about-page) .table {
+  margin-bottom: 0;
+  vertical-align: baseline;
+  border-color: currentColor;
+}
+:where(#about-page) .table > :not(caption) > * > * {
+  padding: 0;
+  color: inherit;
+  background: none;
+  box-shadow: none;
+  border-bottom-width: 0;
+}
+:where(#about-page) .row {
+  --bs-gutter-x: 0;
+  flex-wrap: nowrap;
+}
+:where(#about-page) .row > * {
+  flex-shrink: 1;
+  max-width: none;
+}
+@media (max-width:760px) {
+  :where(#about-page) .spec dt {
+    font-size: 15px;
+  }
+}
+
+/* =====================  HOME PAGE (index.php, #top)  ===================== */
+
+/* the film sits behind the hero and opens out of a gift card shape */
+:where(#top) .plate {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #171515;
+  will-change: clip-path,transform;
+}
+:where(#top) .plate img,
+:where(#top) .plate video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 50%;
+}
+:where(#top) .plate video {
+  opacity: 0;
+}
+:where(#top) .plate video.on {
+  opacity: 1;
+}
+:where(#top) .plate .drift {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.1);
+  transition: transform 3.4s var(--easy);
+}
+.run :where(#top) .plate .drift {
+  transform: none;
+}
+:where(#top) .plate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,rgba(16,16,16,.55),rgba(16,16,16,.2) 20%,rgba(16,16,16,.28) 46%,rgba(16,16,16,.76) 68%,rgba(16,16,16,.92));
+}
+:where(#top) .hero {
+  position: relative;
+  z-index: 1;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  color: #fff;
+  text-align: center;
+}
+:where(#top) .hero-copy {
+  position: absolute;
+  left: 50%;
+  bottom: calc(88 * var(--u));
+  width: max-content;
+  max-width: calc(100% - 48px);
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(32 * var(--u));
+}
+:where(#top) .hero-copy .t {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+:where(#top) .hero-copy .ln>span {
+  transition: transform 1.5s var(--easy);
+  transition-delay: calc(var(--d) + .7s);
+}
+:where(#top) .hero-copy .fx {
+  transition: opacity 1.3s var(--easy),transform 1.5s var(--easy);
+  transition-delay: calc(var(--d) + .7s);
+}
+:where(#top) .hero-copy p {
+  width: calc(540 * var(--u));
+  min-width: min(440px,100%);
+  max-width: 100%;
+  opacity: .9;
+  text-wrap: balance;
+}
+:where(#top) .hero-copy .fx.on {
+  opacity: .9;
+}
+:where(#top) .below {
+  position: relative;
+  z-index: 2;
+  background: #fff;
+  display: grid;
+  grid-template-columns: calc(520 * var(--u)) calc(800 * var(--u));
+  justify-content: space-between;
+  padding: calc(104 * var(--u)) var(--gut);
+}
+:where(#top) .below .copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: calc(40 * var(--u));
+}
+:where(#top) .below .copy .t {
+  display: flex;
+  flex-direction: column;
+  gap: calc(24 * var(--u));
+}
+:where(#top) .below .ex {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: calc(24 * var(--u));
+}
+:where(#top) .below .ex .lbl {
+  color: var(--charcoal);
+}
+:where(#top) .pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(16 * var(--u));
+}
+:where(#top) .pair .fig {
+  position: relative;
+  overflow: hidden;
+  min-height: calc(542 * var(--u));
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.6s var(--expo) var(--d,0s);
+}
+:where(#top) .pair .fig+.fig {
+  clip-path: inset(0 0 100% 0);
+}
+:where(#top) .pair.in .fig,
+:where(#top) .pair.in .fig+.fig {
+  clip-path: inset(0);
+}
+:where(#top) .pair .fig img {
+  transform: scale(1.18);
+  transition: transform 2.2s var(--expo) var(--d,0s);
+}
+:where(#top) .pair.in .fig img {
+  transform: none;
+}
+:where(#top) .pair .fig img.cover {
+  object-position: 50% 50%;
+}
+:where(#top) .pair .fig+.fig img.cover {
+  object-position: 50% 100%;
+}
+:where(#top) .stage {
+  position: relative;
+  z-index: 2;
+  height: 270vh;
+  height: 270svh;
+  background: var(--black);
+}
+:where(#top) .pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+  color: #fff;
+  background: var(--black);
+}
+:where(#top) .studio {
+  position: absolute;
+  inset: -4%;
+  background: url(../site-assest/img/studio.webp) 50% 50%/cover;
+  will-change: transform;
+}
+:where(#top) .pin::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg,rgba(16,16,16,.75),rgba(16,16,16,0) 30%,rgba(16,16,16,.1) 70%,rgba(16,16,16,.85));
+}
+:where(#top) .lamp {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: calc(1100 * var(--u));
+  aspect-ratio: 1;
+  margin: calc(-550 * var(--u)) 0 0 calc(-550 * var(--u));
+  background: radial-gradient(closest-side,rgba(255,235,214,.14),transparent);
+  pointer-events: none;
+  will-change: transform;
+}
+:where(#top) .ghead {
+  position: absolute;
+  z-index: 3;
+  left: var(--gut);
+  right: var(--gut);
+  top: max(calc(var(--nav) + 12px),9%);
+}
+:where(#top) .ring {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 48%;
+  width: 0;
+  height: 0;
+  perspective: calc(1900 * var(--u));
+}
+:where(#top) .ring .gc {
+  --w: min(calc(600 * var(--u)),80vw,62vh);
+  position: absolute;
+  left: calc(var(--w) / -2);
+  top: calc(var(--w) * -.31);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+:where(#top) .ring .gc.side {
+  cursor: pointer;
+}
+:where(#top) .ring .gc .dim {
+  transition: opacity .35s var(--soft);
+}
+:where(#top) .ring .gc.side:hover .dim {
+  opacity: .28!important;
+}
+:where(#top) .gfoot {
+  position: absolute;
+  z-index: 3;
+  left: var(--gut);
+  right: var(--gut);
+  bottom: max(36px,7%);
+  display: flex;
+  flex-direction: column;
+  gap: calc(28 * var(--u));
+}
+:where(#top) .gfoot hr {
+  height: 1px;
+  border: 0;
+  background: rgba(255,255,255,.22);
+}
+:where(#top) .grow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+:where(#top) .arrows {
+  display: flex;
+  gap: 8px;
+}
+:where(#top) .gfig {
+  min-width: max(118px,calc(190 * var(--u)));
+  text-transform: uppercase;
+  font-family: var(--cond);
+}
+:where(#top) .gfig dt {
+  font-size: max(13px,calc(15 * var(--u)));
+  letter-spacing: .08em;
+  line-height: 1.1;
+  opacity: .65;
+}
+:where(#top) .gfig dd {
+  margin-top: 4px;
+  font-size: max(26px,calc(40 * var(--u)));
+  line-height: 1.1;
+  letter-spacing: .01em;
+}
+:where(#top) .gfig.s dd {
+  color: var(--gold);
+}
+:where(#top) .ctrl {
+  display: contents;
+}
+:where(#top) .ctrl .add {
+  order: 9;
+  justify-self: end;
+}
+
+@media (min-width:1101px) {
+  :where(#top) .grow {
+    display: grid;
+    column-gap: 0;
+    grid-template-columns: calc(275 * var(--u)) calc(259 * var(--u)) calc(257 * var(--u)) calc(257 * var(--u)) 1fr auto;
+  }
+}
+:where(#top) .btn-all {
+  display: none;
+}
+:where(#top) .more {
+  position: relative;
+  z-index: 2;
+  background: #fff;
+  padding: calc(88 * var(--u)) var(--gut);
+}
+:where(#top) .mrow {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: calc(32 * var(--u));
+  margin-top: calc(64 * var(--u));
+}
+:where(#top) .mrow .pic {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.5s var(--expo) var(--d,0s);
+}
+:where(#top) .mrow.in .pic {
+  clip-path: inset(0);
+}
+:where(#top) .mrow .pic img {
+  transform: scale(1.25);
+  transition: transform 2.2s var(--expo) var(--d,0s);
+}
+:where(#top) .mrow.in .pic img {
+  transform: none;
+}
+:where(#top) .mrow.in .pcard:hover .pic img {
+  transform: scale(1.07);
+  transition: transform 1.4s var(--expo);
+}
+:where(#top) .more .btn-m {
+  display: none;
+}
+:where(#top) .cats {
+  position: relative;
+  z-index: 2;
+  background: var(--surface);
+  padding: calc(104 * var(--u)) var(--gut);
+  display: grid;
+  grid-template-columns: 1fr calc(480 * var(--u));
+  align-items: stretch;
+}
+:where(#top) .cats .list {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+}
+:where(#top) .cats .list>p {
+  color: var(--oxblood);
+}
+:where(#top) .cats ul a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: calc(76 * var(--u));
+  font: 500 max(32px,calc(72 * var(--u)))/1.05 var(--cond);
+  letter-spacing: .025em;
+  text-transform: uppercase;
+  color: var(--stone);
+  transition: color .45s var(--soft);
+}
+:where(#top) .cats ul a.on {
+  color: var(--black);
+}
+:where(#top) .cats ul a i {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  margin: -23px 0 0 24px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  background: var(--oxblood);
+  color: #fff;
+  transform: scale(0);
+  transition: transform .6s var(--expo);
+}
+:where(#top) .cats ul a i svg {
+  width: 22px;
+  height: 22px;
+  transform: translateX(-8px);
+  opacity: 0;
+  transition: transform .7s var(--expo) .1s,opacity .4s .1s;
+}
+:where(#top) .cats ul a.on i,
+:where(#top) .cats ul a.on i svg {
+  transform: none;
+  opacity: 1;
+}
+:where(#top) .cpic {
+  position: relative;
+  overflow: hidden;
+  background: #222;
+  min-height: calc(582 * var(--u));
+}
+:where(#top) .cpic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+:where(#top) .buy {
+  position: relative;
+  z-index: 2;
+  background: var(--oxblood);
+  color: #fff;
+  display: grid;
+  grid-template-columns: 42.5% 1fr;
+  min-height: calc(800 * var(--u));
+}
+:where(#top) .bpic {
+  position: relative;
+}
+:where(#top) .bclip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.7s var(--expo);
+}
+:where(#top) .bpic.in .bclip {
+  clip-path: inset(0);
+}
+:where(#top) .bpic img {
+  transform: scale(1.15);
+  transition: transform 2.4s var(--expo);
+}
+:where(#top) .bpic.in img {
+  transform: none;
+}
+:where(#top) .btext {
+  align-self: center;
+  padding: calc(96 * var(--u)) var(--gut) calc(96 * var(--u)) calc(120 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(56 * var(--u));
+}
+:where(#top) .btext .t {
+  display: flex;
+  flex-direction: column;
+  gap: calc(24 * var(--u));
+}
+:where(#top) .btext .h3 {
+  max-width: calc(700 * var(--u));
+  min-width: min(100%,420px);
+}
+:where(#top) .btext p {
+  max-width: calc(600 * var(--u));
+  opacity: .85;
+}
+:where(#top) .errands li {
+  position: relative;
+}
+:where(#top) .errands li::before,
+:where(#top) .errands li:last-child::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: rgba(255,255,255,.3);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.4s var(--expo) var(--d);
+}
+:where(#top) .errands li:last-child::after {
+  top: auto;
+  bottom: 0;
+}
+:where(#top) .errands.in li::before,
+:where(#top) .errands.in li:last-child::after {
+  transform: none;
+}
+:where(#top) .errands a {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0;
+  min-height: 48px;
+  font: 500 max(20px,calc(26 * var(--u)))/1.1 var(--cond);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  isolation: isolate;
+}
+:where(#top) .errands a>span,
+:where(#top) .errands a>b {
+  transition: transform .7s var(--expo);
+}
+:where(#top) .errands a:hover>span {
+  transform: translateX(20px);
+}
+:where(#top) .errands a:hover>b {
+  transform: translateX(-20px);
+}
+:where(#top) .errands a::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: rgba(0,0,0,.2);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform .6s var(--expo);
+}
+:where(#top) .errands a:hover::before {
+  transform: none;
+}
+:where(#top) .errands b {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-weight: 500;
+  color: var(--gold);
+}
+:where(#top) .errands svg {
+  width: 22px;
+  height: 22px;
+  transition: transform .6s var(--expo);
+}
+:where(#top) .errands a:hover svg {
+  transform: translateX(5px);
+}
+:where(#top) .sell {
+  position: relative;
+  z-index: 2;
+  background: var(--black);
+  color: #fff;
+  height: calc(800 * var(--u));
+  min-height: 620px;
+  overflow: hidden;
+}
+:where(#top) .spic {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: clip-path;
+}
+:where(#top) .spic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,rgba(16,16,16,.15),rgba(16,16,16,0) 40%,rgba(16,16,16,.2) 70%,rgba(16,16,16,.8));
+}
+:where(#top) .spic .par {
+  inset: -10% 0;
+}
+:where(#top) .scopy {
+  position: absolute;
+  left: var(--gut);
+  top: 14%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(32 * var(--u));
+}
+:where(#top) .scopy .t {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+:where(#top) .scopy .h2 {
+  width: calc(600 * var(--u));
+  min-width: 440px;
+}
+:where(#top) .scopy p {
+  width: calc(440 * var(--u));
+  min-width: 340px;
+  opacity: .85;
+}
+:where(#top) .steps {
+  position: absolute;
+  left: var(--gut);
+  right: var(--gut);
+  bottom: calc(64 * var(--u));
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: calc(32 * var(--u));
+}
+:where(#top) .steps li {
+  position: relative;
+  padding-top: 20px;
+}
+:where(#top) .steps li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: rgba(255,255,255,.3);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.5s var(--expo) var(--d);
+}
+:where(#top) .steps.in li::before {
+  transform: none;
+}
+:where(#top) .steps p {
+  margin-top: 6px;
+  max-width: 368px;
+  opacity: .75;
+}
+:where(#top) .ask {
+  position: relative;
+  z-index: 2;
+  background: var(--surface);
+  padding: calc(104 * var(--u)) var(--gut);
+}
+:where(#top) .ask ul {
+  margin-top: calc(40 * var(--u));
+}
+:where(#top) .ask li {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 0;
+}
+:where(#top) .ask li p {
+  width: calc(640 * var(--u));
+  min-width: 320px;
+}
+:where(#top) .ask li::before,
+:where(#top) .ask li:last-child::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: var(--border);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.5s var(--expo) var(--d);
+}
+:where(#top) .ask li:first-child::before {
+  background: var(--black);
+}
+:where(#top) .ask li:last-child::after {
+  top: auto;
+  bottom: 0;
+}
+:where(#top) .ask ul.in li::before,
+:where(#top) .ask ul.in li:last-child::after {
+  transform: none;
+}
+:where(#top) .ask .btn-m {
+  display: none;
+}
+
+@media (max-width:1100px) {
+  :where(#top) .mrow {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    row-gap: 48px;
+  }
+  :where(#top) .below {
+    grid-template-columns: 1fr 1.15fr;
+    gap: 48px;
+  }
+  :where(#top) .cats {
+    grid-template-columns: 1fr 34vw;
+    gap: 24px;
+  }
+  :where(#top) .btext {
+    padding-left: 48px;
+  }
+  :where(#top) .grow {
+    flex-wrap: wrap;
+  }
+  :where(#top) .gfig {
+    min-width: 110px;
+  }
+  :where(#top) .scopy .h2 {
+    min-width: 0;
+    width: 520px;
+  }
+}
+
+@media (max-width:760px) {
+  :where(#top) .hero {
+    height: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  :where(#top) .hero-pic {
+    position: relative;
+    height: 470px;
+    overflow: hidden;
+  }
+  :where(#top) .plate {
+    position: absolute;
+  }
+  :where(#top) .plate::after {
+    background: linear-gradient(180deg,rgba(16,16,16,.6),rgba(16,16,16,0) 28%,rgba(16,16,16,0) 60%,#101010);
+  }
+  :where(#top) .plate img,
+  :where(#top) .plate video {
+    object-position: 67% 50%;
+  }
+  :where(#top) .hero-copy {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    translate: none;
+    width: auto;
+    max-width: none;
+    padding: 0 24px 48px;
+    background: var(--black);
+    gap: 32px;
+  }
+  :where(#top) .hero-copy p {
+    min-width: 0;
+    width: auto;
+  }
+  :where(#top) .below {
+    display: flex;
+    flex-direction: column-reverse;
+    padding: 0;
+    gap: 0;
+  }
+  :where(#top) .below .copy {
+    padding: 56px 24px;
+    gap: 32px;
+  }
+  :where(#top) .pair {
+    gap: 4px;
+  }
+  :where(#top) .pair .fig {
+    min-height: 256px;
+    height: 256px;
+  }
+  :where(#top) .stage {
+    height: auto;
+  }
+  :where(#top) .pin {
+    position: relative;
+    height: auto;
+    min-height: 0;
+    padding-bottom: 56px;
+  }
+  :where(#top) .pin .studio {
+    inset: 0 0 auto;
+    height: 404px;
+    background-position: 42% 50%;
+  }
+  :where(#top) .pin::before {
+    bottom: auto;
+    height: 404px;
+    background: linear-gradient(180deg,rgba(16,16,16,.85),rgba(16,16,16,.1) 35%,rgba(16,16,16,.1) 70%,#101010);
+  }
+  :where(#top) .lamp {
+    display: none;
+  }
+  :where(#top) .ghead {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    padding: 56px 24px 0;
+  }
+  :where(#top) .ghead .btn {
+    display: none;
+  }
+  :where(#top) .ring {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    height: 283px;
+    flex: none;
+    perspective: none;
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 36px 24px 0;
+    scroll-padding: 24px;
+  }
+  :where(#top) .ring::-webkit-scrollbar {
+    display: none;
+  }
+  :where(#top) .ring .gc {
+    --w: 327px;
+    position: relative;
+    left: auto;
+    top: auto;
+    scroll-snap-align: start;
+    transform: none!important;
+    opacity: 1!important;
+    visibility: visible!important;
+  }
+  :where(#top) .ring .gc .dim {
+    display: none;
+  }
+  :where(#top) .gfoot {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    padding: 16px 24px 0;
+    gap: 32px;
+  }
+  :where(#top) .gfoot .arrow {
+    width: 54px;
+    height: 54px;
+  }
+  :where(#top) .gfoot hr {
+    display: none;
+  }
+  :where(#top) .grow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  :where(#top) .gfig dd {
+    font-size: 28px;
+  }
+  :where(#top) .ctrl {
+    display: flex;
+    gap: 12px;
+    grid-row: 3;
+    grid-column: 1/-1;
+    margin-top: 8px;
+  }
+  :where(#top) .ctrl .add {
+    flex: 1;
+    padding: 18px 12px;
+  }
+  :where(#top) .grow .btn-all {
+    display: flex;
+    grid-row: 4;
+    grid-column: 1/-1;
+    margin-top: -12px;
+  }
+  :where(#top) .more {
+    padding: 56px 0;
+  }
+  :where(#top) .more .head {
+    padding: 0 24px;
+  }
+  :where(#top) .more .head .btn {
+    display: none;
+  }
+  :where(#top) .mrow {
+    display: flex;
+    margin-top: 32px;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 0 24px;
+    scroll-padding: 24px;
+  }
+  :where(#top) .mrow::-webkit-scrollbar {
+    display: none;
+  }
+  :where(#top) .mrow .pcard {
+    flex: 0 0 264px;
+    scroll-snap-align: start;
+  }
+  :where(#top) .more .btn-m {
+    display: flex;
+    margin: 32px 24px 0;
+    width: calc(100% - 48px);
+  }
+  :where(#top) .cats {
+    display: flex;
+    flex-direction: column-reverse;
+    padding: 0;
+  }
+  :where(#top) .cats .list {
+    padding: 56px 24px;
+    gap: 16px;
+  }
+  :where(#top) .cats ul {
+    display: flex;
+    flex-direction: column;
+  }
+  :where(#top) .cats ul a {
+    min-height: 46px;
+    font-size: 32px;
+    line-height: 1.1;
+    letter-spacing: .025em;
+    gap: 16px;
+  }
+  :where(#top) .cats ul a i {
+    margin-left: 16px;
+  }
+  :where(#top) .cpic {
+    min-height: 0;
+    height: 360px;
+  }
+  :where(#top) .buy {
+    display: block;
+  }
+  :where(#top) .bpic {
+    height: 375px;
+  }
+  :where(#top) .btext {
+    padding: 56px 24px;
+    gap: 40px;
+  }
+  :where(#top) .btext p {
+    max-width: none;
+  }
+  :where(#top) .errands a {
+    font-size: 20px;
+    letter-spacing: .08em;
+  }
+  :where(#top) .sell {
+    height: auto;
+    min-height: 0;
+  }
+  :where(#top) .spic {
+    position: relative;
+    inset: auto;
+    height: 340px;
+  }
+  :where(#top) .spic img {
+    object-position: 84% 50%;
+  }
+  :where(#top) .spic::after {
+    background: linear-gradient(180deg,rgba(16,16,16,.6),rgba(16,16,16,0) 28%,rgba(16,16,16,0) 60%,#101010);
+  }
+  :where(#top) .scopy {
+    position: relative;
+    left: auto;
+    top: auto;
+    padding: 8px 24px 0;
+    gap: 32px;
+  }
+  :where(#top) .scopy .h2,
+  :where(#top) .scopy p {
+    min-width: 0;
+    width: auto;
+  }
+  :where(#top) .steps {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 40px 24px 56px;
+  }
+  :where(#top) .ask {
+    padding: 56px 24px;
+  }
+  :where(#top) .ask .head .btn {
+    display: none;
+  }
+  :where(#top) .ask ul {
+    margin-top: 24px;
+  }
+  :where(#top) .ask li {
+    flex-direction: column;
+    gap: 8px;
+  }
+  :where(#top) .ask li .h6 {
+    font-size: 26px;
+  }
+  :where(#top) .ask li p {
+    width: auto;
+    min-width: 0;
+  }
+  :where(#top) .ask .btn-m {
+    display: flex;
+    width: 100%;
+    margin-top: 24px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  :where(#top) .plate video {
+    display: none;
+  }
+  :where(#top) .stage {
+    height: auto;
+  }
+  :where(#top) .pin {
+    position: relative;
+  }
+  :where(#top) .pair .fig,
+  :where(#top) .mrow .pic,
+  :where(#top) .bclip {
+    clip-path: none!important;
+  }
+  :where(#top) .pair .fig img,
+  :where(#top) .mrow .pic img,
+  :where(#top) .bpic img {
+    transform: none!important;
+  }
+  :where(#top) .errands li::before,
+  :where(#top) .errands li:last-child::after,
+  :where(#top) .steps li::before,
+  :where(#top) .ask li::before,
+  :where(#top) .ask li:last-child::after {
+    transform: none!important;
+  }
+}
+
+
+/* =====================  ABOUT PAGE (about.php, #about-page)  ===================== */
+
+/* hero: the cut cloth under a dark wash, the words low on the left */
+:where(#about-page) .a-hero {
+  position: relative;
+  height: calc(720 * var(--u));
+  min-height: 520px;
+  background: var(--black);
+  color: #fff;
+  overflow: hidden;
+}
+:where(#about-page) .a-hero .pic {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+:where(#about-page) .a-hero .pic img {
+  transform: scale(1.06);
+  transition: opacity .9s var(--soft),transform 2.6s var(--easy);
+}
+:where(#about-page) .a-hero.in .pic img {
+  transform: none;
+}
+:where(#about-page) .a-hero .pic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,rgba(16,16,16,.6),rgba(16,16,16,0) 28%,rgba(16,16,16,0));
+}
+:where(#about-page) .a-hero .copy {
+  position: absolute;
+  left: var(--gut);
+  top: calc(245 * var(--u));
+  width: calc(680 * var(--u));
+  min-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+:where(#about-page) .a-hero .copy p {
+  width: calc(400 * var(--u));
+  min-width: 340px;
+  color: rgba(255,255,255,.85);
+}
+
+/* how it works: three pieces of one cut, arriving one after the other from the left */
+:where(#about-page) .how {
+  position: relative;
+  scroll-margin-top: var(--nav);
+  padding: calc(104 * var(--u)) var(--gut);
+  display: flex;
+  flex-direction: column;
+  gap: calc(64 * var(--u));
+}
+:where(#about-page) .how .head p {
+  width: calc(464 * var(--u));
+  min-width: 380px;
+}
+
+/* the section's old address lands on the same spot */
+:where(#about-page) .how .old {
+  position: absolute;
+  left: 0;
+  top: 0;
+  scroll-margin-top: var(--nav);
+}
+:where(#about-page) .cut {
+  --lean: calc(40 * var(--u));
+  --lap: calc(28 * var(--u));
+  --h: calc(264 * var(--u));
+  display: grid;
+  grid-template-columns: 472fr 492fr 476fr;
+}
+:where(#about-page) .cut-piece {
+  min-width: 0;
+}
+:where(#about-page) .cut-piece:nth-child(1) {
+  --t: 0s;
+  --from: polygon(0 0,0 0,0 100%,0 100%);
+  --to: polygon(0 0,100% 0,calc(100% - var(--lean)) 100%,0 100%);
+}
+:where(#about-page) .cut-piece:nth-child(2) {
+  --t: .8s;
+  --from: polygon(var(--lean) 0,var(--lean) 0,0 100%,0 100%);
+  --to: polygon(var(--lean) 0,100% 0,calc(100% - var(--lean)) 100%,0 100%);
+}
+:where(#about-page) .cut-piece:nth-child(3) {
+  --t: 1.6s;
+  --from: polygon(var(--lean) 0,var(--lean) 0,0 100%,0 100%);
+  --to: polygon(var(--lean) 0,100% 0,100% 100%,0 100%);
+}
+
+/* each piece runs a little into the next column, so the cut between them leans at one width */
+:where(#about-page) .cut-piece:not(:last-child) .pane {
+  margin-right: calc(-1 * var(--lap));
+}
+:where(#about-page) .cut-piece .pane {
+  height: var(--h);
+  padding: calc(36 * var(--u)) 0 calc(36 * var(--u)) calc(68 * var(--u));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: var(--cond);
+  font-weight: 500;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #fff;
+  clip-path: var(--from);
+  transition: clip-path 1.6s var(--easy) var(--t);
+}
+:where(#about-page) .cut-piece:nth-child(1) .pane {
+  padding-left: calc(40 * var(--u));
+  background: var(--oxblood);
+}
+:where(#about-page) .cut-piece:nth-child(2) .pane {
+  background: var(--black);
+}
+:where(#about-page) .cut-piece:nth-child(3) .pane {
+  background: var(--gold);
+  color: var(--black);
+}
+:where(#about-page) .cut-piece i {
+  font-style: normal;
+}
+:where(#about-page) .cut-piece span {
+  font-size: max(17px,calc(20 * var(--u)));
+  line-height: 1.1;
+  letter-spacing: .08em;
+  color: var(--gold);
+}
+:where(#about-page) .cut-piece:nth-child(3) span,
+:where(#about-page) .cut-piece .n {
+  color: inherit;
+}
+:where(#about-page) .cut-piece .n {
+  font: inherit;
+  letter-spacing: inherit;
+}
+:where(#about-page) .cut-piece b {
+  font-weight: 500;
+  font-size: max(40px,calc(72 * var(--u)));
+  line-height: 1.05;
+  letter-spacing: .025em;
+}
+:where(#about-page) .cut-piece p {
+  width: calc(344 * var(--u));
+  min-width: 220px;
+  max-width: calc(100% - 24px);
+  margin-top: calc(24 * var(--u));
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--stone);
+  opacity: 0;
+  transition: opacity 1.2s var(--soft) calc(var(--t) + 1s);
+  text-wrap: pretty;
+}
+:where(#about-page) .cut.in .pane {
+  clip-path: var(--to);
+}
+:where(#about-page) .cut.in p {
+  opacity: 1;
+}
+
+/* who gets what: three sides, pictures alternate top and bottom */
+:where(#about-page) .sides {
+  background: var(--surface);
+  height: calc(800 * var(--u));
+  min-height: 640px;
+  padding: calc(88 * var(--u)) var(--gut);
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+}
+:where(#about-page) .side {
+  width: calc(448 * var(--u));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+:where(#about-page) .side .pic {
+  position: relative;
+  height: calc(460 * var(--u));
+  min-height: 300px;
+  overflow: hidden;
+  background: #ddd9d5;
+}
+:where(#about-page) .side .t {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+:where(#about-page) .side .t p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--stone);
+  text-wrap: balance;
+}
+:where(#about-page) .side .pic {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.6s var(--expo) var(--d,0s);
+}
+:where(#about-page) .sides.in .side .pic {
+  clip-path: inset(0);
+}
+:where(#about-page) .side .pic img {
+  transform: scale(1.15);
+  transition: transform 2.4s var(--expo) var(--d,0s),opacity .9s var(--soft);
+}
+:where(#about-page) .sides.in .side .pic img {
+  transform: none;
+}
+
+/* about the name: the clock on the left, the words on the right */
+:where(#about-page) .name {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: calc(720 * var(--u));
+  background: var(--black);
+  color: #fff;
+}
+:where(#about-page) .name .pic {
+  position: relative;
+  align-self: stretch;
+  min-height: calc(720 * var(--u));
+  overflow: hidden;
+}
+:where(#about-page) .name .copy {
+  padding: 48px var(--gut) 48px calc(104 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+:where(#about-page) .name .copy p {
+  color: rgba(255,255,255,.85);
+  text-wrap: balance;
+}
+
+/* the specification */
+:where(#about-page) .spec {
+  padding: calc(104 * var(--u)) var(--gut);
+  display: flex;
+  flex-direction: column;
+  gap: calc(40 * var(--u));
+}
+:where(#about-page) .spec .row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 48px;
+}
+:where(#about-page) .spec .row::before,
+:where(#about-page) .spec .row:last-child::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: var(--border);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.5s var(--expo) var(--d,0s);
+}
+:where(#about-page) .spec .row:first-child::before {
+  background: var(--black);
+}
+:where(#about-page) .spec .row:last-child::after {
+  top: auto;
+  bottom: 0;
+  transition-delay: .55s;
+}
+:where(#about-page) .spec .table.in .row::before,
+:where(#about-page) .spec .table.in .row:last-child::after {
+  transform: none;
+}
+:where(#about-page) .spec .row>div {
+  padding: 26px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+:where(#about-page) .spec dt {
+  color: var(--stone);
+}
+:where(#about-page) .spec dd {
+  font: 500 max(28px,calc(40 * var(--u)))/1.1 var(--cond);
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+:where(#about-page) .spec dd a {
+  transition: color .3s var(--soft);
+}
+:where(#about-page) .spec dd a:hover {
+  color: var(--oxblood);
+}
+:where(#about-page) .spec .btn-m {
+  display: none;
+}
+
+@media (max-width:1100px) {
+  :where(#about-page) .a-hero .copy {
+    min-width: 0;
+    width: min(560px,calc(100% - 80px));
+  }
+  :where(#about-page) .how .head p {
+    min-width: 0;
+    width: 50%;
+  }
+  :where(#about-page) .cut-piece p {
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    padding-right: 24px;
+  }
+  :where(#about-page) .sides {
+    height: auto;
+    gap: 24px;
+  }
+  :where(#about-page) .side {
+    flex: 1 1 0;
+    width: auto;
+    justify-content: flex-start;
+  }
+  :where(#about-page) .side .pic {
+    height: auto;
+    aspect-ratio: 448/460;
+    min-height: 0;
+  }
+  :where(#about-page) .name .copy {
+    padding: 48px 40px;
+  }
+}
+
+@media (max-width:760px) {
+  :where(#about-page) .a-hero {
+    height: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  :where(#about-page) .a-hero .pic {
+    position: relative;
+    inset: auto;
+    height: 360px;
+  }
+  :where(#about-page) .a-hero .pic img {
+    object-position: 100% 50%;
+  }
+  :where(#about-page) .a-hero .pic::after {
+    background: linear-gradient(180deg,rgba(16,16,16,.6),rgba(16,16,16,0) 28%,rgba(16,16,16,0) 60%,#101010);
+  }
+  :where(#about-page) .a-hero .copy {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    min-width: 0;
+    padding: 8px 24px 48px;
+    gap: 24px;
+  }
+  :where(#about-page) .a-hero .copy .h2 {
+    font-size: 40px;
+    line-height: 1.1;
+  }
+  :where(#about-page) .a-hero .copy p {
+    width: auto;
+    min-width: 0;
+  }
+  :where(#about-page) .how {
+    padding: 56px 24px;
+    gap: 40px;
+  }
+  :where(#about-page) .how .head {
+    gap: 16px;
+  }
+  :where(#about-page) .how .head p {
+    width: auto;
+  }
+  :where(#about-page) .cut {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  :where(#about-page) .cut-piece .pane,
+  :where(#about-page) .cut-piece:nth-child(1) .pane,
+  :where(#about-page) .cut-piece:nth-child(2) .pane,
+  :where(#about-page) .cut-piece:nth-child(3) .pane {
+    height: 136px;
+    padding: 20px;
+  }
+  :where(#about-page) .cut-piece:nth-child(n) .pane {
+    margin: 0;
+  }
+  :where(#about-page) .cut-piece:nth-child(n) {
+    --from: polygon(0 0,0 0,0 100%,0 100%);
+    --to: polygon(0 0,100% 0,100% 100%,0 100%);
+  }
+  :where(#about-page) .cut-piece span {
+    font-size: 20px;
+  }
+  :where(#about-page) .cut-piece b {
+    font-size: 40px;
+    line-height: 1.1;
+  }
+  :where(#about-page) .cut-piece p {
+    margin-top: 16px;
+    padding-right: 0;
+  }
+  :where(#about-page) .sides {
+    flex-direction: column;
+    padding: 0 0 56px;
+    gap: 48px;
+    min-height: 0;
+  }
+  :where(#about-page) .side,
+  :where(#about-page) .side.flip {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 24px;
+  }
+  :where(#about-page) .side.flip .t {
+    order: 2;
+  }
+  :where(#about-page) .side .pic {
+    aspect-ratio: auto;
+    height: 340px;
+  }
+  :where(#about-page) .side .pic img {
+    object-position: 50% 7%;
+  }
+  :where(#about-page) .side.shop .pic img {
+    object-position: 50% 50%;
+  }
+  :where(#about-page) .side .t {
+    padding: 0 24px;
+  }
+  :where(#about-page) .side .t .h5 {
+    font-size: 32px;
+    letter-spacing: .025em;
+  }
+  :where(#about-page) .name {
+    display: block;
+    min-height: 0;
+  }
+  :where(#about-page) .name .pic {
+    min-height: 0;
+    height: 360px;
+  }
+  :where(#about-page) .name .copy {
+    padding: 56px 24px;
+    gap: 16px;
+  }
+  :where(#about-page) .spec {
+    padding: 56px 24px;
+    gap: 32px;
+  }
+  :where(#about-page) .spec .head>div {
+    display: none;
+  }
+  :where(#about-page) .spec .row {
+    grid-template-columns: 1fr;
+  }
+  :where(#about-page) .spec .row>div {
+    padding: 16px 0;
+  }
+  :where(#about-page) .spec .row>div+div {
+    border-top: 1px solid var(--border);
+  }
+  :where(#about-page) .spec dd {
+    font-size: 28px;
+  }
+  :where(#about-page) .spec .btn-m {
+    display: flex;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  :where(#about-page) .side .pic {
+    clip-path: none!important;
+  }
+  :where(#about-page) .cut-piece .pane {
+    clip-path: var(--to)!important;
+  }
+  :where(#about-page) .side .pic img,
+  :where(#about-page) .a-hero .pic img {
+    transform: none!important;
+  }
+  :where(#about-page) .spec .row::before,
+  :where(#about-page) .spec .row:last-child::after {
+    transform: none!important;
+  }
+  :where(#about-page) .cut-piece p {
+    opacity: 1!important;
+  }
+}
+
+
+/* Home and About start under the header, so it is transparent over the hero.
+   site.js already changes the header colour for each section while scrolling. */
+body:has(#top, #about-page) > main {
+  padding-top: 0;
+}
+/* the currency button is only red and underlined while a sheet is open */
+body:has(#top, #about-page) .nav:not(.sheet) .lk[aria-expanded="true"] {
+  color: inherit;
+}
+body:has(#top, #about-page) .nav:not(.sheet) .lk[aria-expanded="true"]:not(:hover)::after {
+  transform: scaleX(0);
+}
+
+/* the header, menu, footer and cookie banner on Home and About: switch off the Bootstrap and shared styles that change them */
+body:has(#top, #about-page) :is(.nav, .drop, .foot, .ck) :is(svg, img) {
+  max-width: none;
+  vertical-align: baseline;
+}
+body:has(#top, #about-page) .nav {
+  flex-wrap: nowrap;
+}
+body:has(#top, #about-page) hr {
+  margin: 0;
+  color: gray;
+  opacity: 1;
+}
+body:has(#top, #about-page) .ck .btn {
+  --bs-btn-hover-bg: #fff;
+  --bs-btn-active-bg: #fff;
+  --bs-btn-active-color: #fff;
+  border: 0;
+  border-radius: 0;
+  text-align: inherit;
+  vertical-align: baseline;
+  user-select: auto;
+}
+/* the shared menu always marks Home as the current page */
+body:has(#about-page) .menu-links a[aria-current="page"] {
+  color: var(--black);
+}
+body:has(#about-page) .menu-links a[href="about.php"] {
+  color: var(--oxblood);
+}
+body:has(#top, #about-page) .ck {
+  overflow: visible;
+}

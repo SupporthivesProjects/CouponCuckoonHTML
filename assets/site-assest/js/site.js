@@ -1,8 +1,8 @@
-(function() {
+(function () {
     var VERSION = 'v2.2',
         BUILT = '2026-12-22';
     var KEY = 'cc-state',
-        CONSENT_KEY = 'cc-consent';
+        CONSENT_KEY = 'consent';
     var query = new URLSearchParams(location.search);
     var still = matchMedia('(prefers-reduced-motion: reduce)').matches || query.has('still');
     var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -10,19 +10,19 @@
     if (still) document.documentElement.classList.add('still');
 
     /* small helpers */
-    var $ = function(s, r) {
+    var $ = function (s, r) {
         return (r || document).querySelector(s);
     };
-    var $$ = function(s, r) {
+    var $$ = function (s, r) {
         return [].slice.call((r || document).querySelectorAll(s));
     };
-    var clamp = function(v, a, b) {
+    var clamp = function (v, a, b) {
         return v < a ? a : v > b ? b : v;
     };
-    var span = function(t, a, b) {
+    var span = function (t, a, b) {
         return clamp((t - a) / (b - a), 0, 1);
     };
-    var ease = function(t) {
+    var ease = function (t) {
         return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
     };
     // easing runs on elapsed time, so a 60Hz and a 120Hz screen move at the same speed
@@ -30,7 +30,7 @@
         last: 0,
         dt: 1 / 120
     };
-    var per = function(k) {
+    var per = function (k) {
         return 1 - Math.pow(1 - k, tick.dt * 120);
     };
 
@@ -46,7 +46,7 @@
         }
     }
     // the same curve as --easy: slow away, slow to arrive
-    var easy = function(x) {
+    var easy = function (x) {
         if (x <= 0) return 0;
         if (x >= 1) return 1;
         var a = 0,
@@ -61,7 +61,7 @@
         }
         return 3 * (1 - t) * t * t + t * t * t;
     };
-    var esc = function(s) {
+    var esc = function (s) {
         return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     };
 
@@ -76,25 +76,25 @@
     };
     // what a visitor can pay in
     var CURRENCIES = [{
-            code: 'GBP',
-            sign: '£',
-            name: 'Pounds'
-        },
-        {
-            code: 'USD',
-            sign: '$',
-            name: 'US dollars'
-        },
-        {
-            code: 'EUR',
-            sign: '€',
-            name: 'Euros'
-        },
-        {
-            code: 'AUD',
-            sign: 'A$',
-            name: 'Australian dollars'
-        }
+        code: 'GBP',
+        sign: '£',
+        name: 'Pounds'
+    },
+    {
+        code: 'USD',
+        sign: '$',
+        name: 'US dollars'
+    },
+    {
+        code: 'EUR',
+        sign: '€',
+        name: 'Euros'
+    },
+    {
+        code: 'AUD',
+        sign: 'A$',
+        name: 'Australian dollars'
+    }
     ];
     // what cards are issued in, in the order a brand offers them
     var ORDER = ['GBP', 'USD', 'EUR', 'AUD', 'CAD'];
@@ -163,7 +163,7 @@
     var BY_CODE = {},
         BRANDS = [],
         BY_SLUG = {};
-    CAT.forEach(function(c) {
+    CAT.forEach(function (c) {
         BY_CODE[c.code] = c;
         if (!BY_SLUG[c.slug]) {
             BY_SLUG[c.slug] = {
@@ -179,8 +179,8 @@
         }
         BY_SLUG[c.slug].cards.push(c);
     });
-    BRANDS.forEach(function(b) {
-        b.cards.sort(function(x, y) {
+    BRANDS.forEach(function (b) {
+        b.cards.sort(function (x, y) {
             return ORDER.indexOf(x.cur) - ORDER.indexOf(y.cur) || x.value - y.value;
         });
     });
@@ -190,7 +190,7 @@
         file: 0,
         none: 1
     };
-    BRANDS.sort(function(a, b) {
+    BRANDS.sort(function (a, b) {
         return RANK[a.logo] - RANK[b.logo] || a.name.localeCompare(b.name, 'en', {
             sensitivity: 'base'
         });
@@ -198,8 +198,8 @@
     // the currencies a brand issues cards in, GBP first, then USD, EUR, AUD, CAD
     function cardCurrencies(slug) {
         var b = BY_SLUG[slug];
-        return b ? ORDER.filter(function(cur) {
-            return b.cards.some(function(c) {
+        return b ? ORDER.filter(function (cur) {
+            return b.cards.some(function (c) {
                 return c.cur === cur;
             });
         }) : [];
@@ -209,20 +209,20 @@
         var b = BY_SLUG[slug];
         if (!b) return [];
         cur = cur || cardCurrencies(slug)[0];
-        return b.cards.filter(function(c) {
+        return b.cards.filter(function (c) {
             return c.cur === cur;
         });
     }
     // the amount with the highest discount, the smaller card on a tie
     function best(slug, cur) {
-        return cardsFor(slug, cur).slice().sort(function(a, b) {
+        return cardsFor(slug, cur).slice().sort(function (a, b) {
             return b.off - a.off || a.value - b.value;
         })[0];
     }
     // a brand's card at a face value when it has one, otherwise its best
     function pick(slug, value, cur) {
         var list = cardsFor(slug, cur);
-        return list.filter(function(c) {
+        return list.filter(function (c) {
             return c.value === value;
         })[0] || best(slug, cur);
     }
@@ -244,76 +244,76 @@
         msg: 'Happy new home, Sam. Put this towards the sofa, and when it turns up send me a photo of the pair of you asleep on it.'
     };
     var DEMO_BAG = [{
-            code: 'CC102-USD100',
-            mode: 'gift',
-            to: {
-                name: RECIPIENT.name,
-                email: RECIPIENT.email,
-                msg: RECIPIENT.msg
-            }
-        },
-        {
-            code: 'CC092-GBP60',
-            mode: 'me'
+        code: 'CC102-USD100',
+        mode: 'gift',
+        to: {
+            name: RECIPIENT.name,
+            email: RECIPIENT.email,
+            msg: RECIPIENT.msg
         }
+    },
+    {
+        code: 'CC092-GBP60',
+        mode: 'me'
+    }
     ];
     var ORDER_NO = 'CC20517',
         ORDER_DATE = '15 December 2026';
     var OLD_ORDERS = [{
-            no: 'CC20388',
-            date: '28 November 2026',
-            cur: 'GBP',
-            code: null,
-            lines: [{
-                code: 'CC206-GBP50',
-                mode: 'me'
-            }]
-        },
-        {
-            no: 'CC20164',
-            date: '6 September 2026',
-            cur: 'GBP',
-            code: null,
-            lines: [{
-                code: 'CC002-GBP75',
-                mode: 'gift',
-                to: {
-                    name: RECIPIENT.name,
-                    email: RECIPIENT.email
-                }
-            }]
-        }
+        no: 'CC20388',
+        date: '28 November 2026',
+        cur: 'GBP',
+        code: null,
+        lines: [{
+            code: 'CC206-GBP50',
+            mode: 'me'
+        }]
+    },
+    {
+        no: 'CC20164',
+        date: '6 September 2026',
+        cur: 'GBP',
+        code: null,
+        lines: [{
+            code: 'CC002-GBP75',
+            mode: 'gift',
+            to: {
+                name: RECIPIENT.name,
+                email: RECIPIENT.email
+            }
+        }]
+    }
     ];
     var SELLS = [{
-            no: 'SR2164',
-            slug: 'ikea',
-            brand: 'IKEA',
-            cur: 'GBP',
-            balance: 50,
-            ask: 40,
-            date: '12 December 2026',
-            status: 'pending'
-        },
-        {
-            no: 'SR2098',
-            slug: 'm-and-s',
-            brand: 'M&S',
-            cur: 'GBP',
-            balance: 30,
-            ask: 24,
-            date: '24 November 2026',
-            status: 'accepted'
-        },
-        {
-            no: 'SR2051',
-            slug: 'costa',
-            brand: 'Costa',
-            cur: 'GBP',
-            balance: 20,
-            ask: 15,
-            date: '3 November 2026',
-            status: 'declined'
-        }
+        no: 'SR2164',
+        slug: 'ikea',
+        brand: 'IKEA',
+        cur: 'GBP',
+        balance: 50,
+        ask: 40,
+        date: '12 December 2026',
+        status: 'pending'
+    },
+    {
+        no: 'SR2098',
+        slug: 'm-and-s',
+        brand: 'M&S',
+        cur: 'GBP',
+        balance: 30,
+        ask: 24,
+        date: '24 November 2026',
+        status: 'accepted'
+    },
+    {
+        no: 'SR2051',
+        slug: 'costa',
+        brand: 'Costa',
+        cur: 'GBP',
+        balance: 20,
+        ask: 15,
+        date: '3 November 2026',
+        status: 'declined'
+    }
     ];
     var memory = null,
         NAME_TAG = 'cc-state:';
@@ -323,19 +323,19 @@
             n = null;
         try {
             s = JSON.parse(sessionStorage.getItem(KEY));
-        } catch (e) {}
+        } catch (e) { }
         // opened from the disk a fast page change can read storage before the last write lands; the tab's own name carries a stamped copy, and the newer wins
         try {
             if (window.name.indexOf(NAME_TAG) === 0) n = JSON.parse(window.name.slice(NAME_TAG.length));
-        } catch (e) {}
+        } catch (e) { }
         if (n && (!s || (n.t || 0) > (s.t || 0))) s = n;
         s = s || memory || {};
         return {
             auth: s.auth || null,
-            cur: CURRENCIES.some(function(c) {
+            cur: CURRENCIES.some(function (c) {
                 return c.code === s.cur;
             }) ? s.cur : 'GBP',
-            bag: Array.isArray(s.bag) ? s.bag.filter(function(l) {
+            bag: Array.isArray(s.bag) ? s.bag.filter(function (l) {
                 return BY_CODE[l.code];
             }) : [],
             code: s.code === undefined ? null : s.code,
@@ -352,10 +352,10 @@
         var text = JSON.stringify(state);
         try {
             sessionStorage.setItem(KEY, text);
-        } catch (e) {}
+        } catch (e) { }
         try {
             window.name = NAME_TAG + text;
-        } catch (e) {}
+        } catch (e) { }
     }
 
     function emit(what) {
@@ -380,7 +380,7 @@
             save: 0,
             count: lines.length
         };
-        lines.forEach(function(l) {
+        lines.forEach(function (l) {
             var f = lineFigures(l, cur);
             t.value = penny(t.value + f.value);
             t.pay = penny(t.pay + f.pay);
@@ -403,7 +403,7 @@
     function addLine(line, from) {
         state.bag = state.bag.concat([line]);
         save();
-        if (from && !still) flyToBag(from, function() {
+        if (from && !still) flyToBag(from, function () {
             paintCount(true);
             emit('bag');
         });
@@ -445,14 +445,14 @@
     }
 
     function order(no) {
-        return orders().filter(function(o) {
+        return orders().filter(function (o) {
             return o.no === no;
         })[0] || null;
     }
 
     function pay(ok) {
         if (ok === false) {
-            go('payment-failed.html');
+            go('payment-failed.php');
             return;
         }
         var lines = state.bag.length ? state.bag : DEMO_BAG;
@@ -466,7 +466,7 @@
         state.bag = [];
         state.seen.invoice = 0;
         save();
-        go('payment-complete.html');
+        go('payment-complete.php');
     }
 
     function sells() {
@@ -493,7 +493,7 @@
     function signOut() {
         state.auth = null;
         save();
-        go('index.html');
+        go('index.php');
     }
     // account pages opened directly sign John in without a word
     function requireAuth() {
@@ -508,14 +508,14 @@
     // where a log in or sign up returns to
     function nextPage(fallback) {
         var n = query.get('next') || '';
-        return /^[a-z0-9-]+\.html([?#][\w=&.%-]*)?$/i.test(n) ? n : fallback;
+        return /^[a-z0-9-]+\.php([?#][\w=&.%-]*)?$/i.test(n) ? n : fallback;
     }
 
     /* currency */
     function setCurrency(code) {
-        if (!CURRENCIES.some(function(c) {
-                return c.code === code;
-            })) return state.cur;
+        if (!CURRENCIES.some(function (c) {
+            return c.code === code;
+        })) return state.cur;
         state.cur = code;
         save();
         paintNav();
@@ -577,14 +577,20 @@
 
     /* figures written into the page from the catalogue, never typed */
     // data-code="CC092-GBP60" with data-f="value|pay|save|face|brand", or data-brand="slug" data-value="100"
+    // or, where the page's HTML carries the price itself, data-in-cur="GBP" data-value="60" data-price="51.6"
+    function priceOf(el) {
+        return { cur: el.dataset.inCur, value: +el.dataset.value, price: +el.dataset.price };
+    }
+
     function cardOf(el) {
+        if (el.dataset.price) return priceOf(el);
         if (el.dataset.code) return BY_CODE[el.dataset.code];
         if (el.dataset.brand) return pick(el.dataset.brand, el.dataset.value ? +el.dataset.value : null);
         return null;
     }
 
     function paintMoney(root) {
-        $$('[data-f]', root).forEach(function(el) {
+        $$('[data-f]', root).forEach(function (el) {
             var host = el.closest('[data-code],[data-brand]');
             var card = host && cardOf(host);
             if (!card) return;
@@ -618,7 +624,7 @@
         s.style.transitionDelay = old.style.transitionDelay = (delay || 0) + 'ms';
         s.style.transform = 'none';
         old.style.transform = 'translateY(-110%)';
-        setTimeout(function() {
+        setTimeout(function () {
             while (box.childElementCount > 1 && box.firstElementChild !== s) box.firstElementChild.remove();
         }, 950);
     }
@@ -655,93 +661,26 @@
         return '<svg viewBox="0 0 243.741 22.912" role="img" aria-label="CouponCuckoon"><path d="' + WORDMARK + '"/></svg>';
     }
 
-    /* chrome: nav, menu, currency, footer and cookies, the same on every page */
-    var LINKS = [
-        ['index.html', 'Home', 'home'],
-        ['gift-cards.html', 'Shop gift cards', 'gift-cards'],
-        ['sell.html', 'Sell a gift card', 'sell'],
-        ['about.html', 'About', 'about'],
-        ['faq.html', 'FAQ', 'faq'],
-        ['contact.html', 'Contact', 'contact']
-    ];
-    var ADDRESS = '20 Example Street, London, EC1A 1BB',
-        EMAIL = 'hello@couponcuckoon.co';
-
-    function buildChrome() {
-        var nav = document.createElement('header');
-        nav.className = 'nav';
-        nav.id = 'nav';
-        nav.innerHTML =
-            '<button class="burger" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i><b>Menu</b><span class="hd">Open the menu</span></button>' +
-            '<a class="wm" href="index.html" aria-label="CouponCuckoon home">' + wordmark() + '</a>' +
-            '<div class="act"><button class="lk" type="button" data-cur-open aria-expanded="false" aria-controls="currency"></button><a class="lk" data-acct href="log-in.html"></a>' +
-            '<a class="bagl" href="bag.html" aria-label="Bag">' + ICON.bag + '<span data-count>0</span></a></div>';
-        var menu = document.createElement('div');
-        menu.className = 'drop';
-        menu.id = 'menu';
-        menu.setAttribute('aria-hidden', 'true');
-        menu.innerHTML =
-            '<div class="menu-body"><nav class="menu-links" aria-label="Main">' + LINKS.map(function(l, i) {
-                return '<a class="mi" style="--d:' + i + '" href="' + l[0] + '"' + (l[2] === page ? ' aria-current="page"' : '') + '>' + l[1] + '<i aria-hidden="true">' + ICON.right + '</i></a>';
-            }).join('') + '</nav><div class="menu-pic mi"><img src="assets/img/menu.webp" width="1728" height="1074" alt="A woman in an oxblood coat and hat on a city street"></div></div>' +
-            '<div class="menu-acct mi" style="--d:6"><a class="lk" data-acct href="log-in.html"></a><button class="lk" type="button" data-cur-open aria-controls="currency"></button></div>' +
-            '<div class="menu-foot"><span class="mi lbl" style="--d:7;color:var(--black)">Get in touch</span><span class="mi" style="--d:8">' + EMAIL + '</span><span class="mi" style="--d:9">' + ADDRESS + '</span></div>';
-        var cur = document.createElement('div');
-        cur.className = 'drop';
-        cur.id = 'currency';
-        cur.setAttribute('aria-hidden', 'true');
-        cur.innerHTML = '<div class="cur-body"><div class="mi"><h2 class="h4">Pick your currency</h2><p class="b-r muted">This is what you pay in. The card itself stays in the currency it was issued in.</p></div>' +
-            '<div class="cur-opts" role="radiogroup" aria-label="Currency">' + CURRENCIES.map(function(c, i) {
-                return '<button class="cur-opt mi" style="--d:' + (i + 1) + '" type="button" role="radio" aria-checked="false" data-cur="' + c.code + '"><b>' + c.sign + '</b><div><span>' + c.code + '</span><small>' + c.name + '</small></div></button>';
-            }).join('') + '</div></div>';
-        var shade = document.createElement('div');
-        shade.className = 'shade';
-        shade.setAttribute('data-close-sheet', '');
-        var foot = document.createElement('footer');
-        foot.className = 'foot';
-        foot.setAttribute('data-tone', 'dark');
-        foot.innerHTML =
-            '<div class="foot-top"><a class="wm" href="index.html" aria-label="CouponCuckoon home">' + wordmark() + '</a><div class="foot-cols">' +
-            '<div><h2>Get in touch</h2><span>' + EMAIL + '</span><span>' + ADDRESS + '</span></div>' +
-            '<div><h2>Shop</h2><a href="gift-cards.html">Gift cards</a><a href="sell.html">Sell a gift card</a><a href="about.html#how-it-works">How it works</a></div>' +
-            '<div><h2>Company</h2><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></div>' +
-            '<div><h2>Legal</h2><a href="terms.html">Terms and conditions</a><a href="privacy.html">Privacy policy</a><button type="button" data-cookies>Cookie settings</button></div>' +
-            '</div></div><div class="foot-base"><hr><div class="foot-row"><span>© 2026 CouponCuckoon.Co</span><div class="pay"><em>We take</em><span class="marks">' + ICON.pay + '</span></div></div></div>';
-        var tip = document.createElement('div');
-        tip.className = 'tip';
-        tip.id = 'tip';
-        tip.setAttribute('role', 'status');
-        var body = document.body,
-            main = $('main');
-        body.insertBefore(nav, body.firstChild);
-        body.insertBefore(shade, nav.nextSibling);
-        body.insertBefore(menu, shade.nextSibling);
-        body.insertBefore(cur, menu.nextSibling);
-        if (main) main.after(foot);
-        else body.appendChild(foot);
-        body.appendChild(tip);
-        buildCookies();
-    }
-
+    /* the nav, menu, currency sheet, footer and cookie markup come from includes/header.php and includes/footer.php */
     function paintNav() {
-        var c = CURRENCIES.filter(function(x) {
+        var c = CURRENCIES.filter(function (x) {
             return x.code === state.cur;
         })[0];
-        $$('[data-cur-open]').forEach(function(b) {
+        $$('[data-cur-open]').forEach(function (b) {
             b.textContent = c.code + ' ' + c.sign;
         });
-        $$('[data-acct]').forEach(function(a) {
+        $$('[data-acct]').forEach(function (a) {
             a.textContent = state.auth ? 'Account' : 'Log in';
-            a.href = state.auth ? 'details.html' : 'log-in.html' + (/^(bag|checkout)$/.test(page) ? '?next=' + page + '.html' : '');
+            a.href = state.auth ? 'details.php' : 'log-in.php' + (/^(bag|checkout)$/.test(page) ? '?next=' + page + '.php' : '');
         });
-        $$('.cur-opt').forEach(function(b) {
+        $$('.cur-opt').forEach(function (b) {
             b.setAttribute('aria-checked', String(b.dataset.cur === state.cur));
         });
         paintCount(false);
     }
 
     function paintCount(bump) {
-        $$('[data-count]').forEach(function(c) {
+        $$('[data-count]').forEach(function (c) {
             c.textContent = state.bag.length;
             if (!bump) return;
             var host = c.closest('a');
@@ -769,7 +708,7 @@
         nav.classList.toggle('cur', id === 'currency');
         $('.burger', nav).setAttribute('aria-expanded', String(id === 'menu'));
         $('.burger .hd', nav).textContent = id ? 'Close' : 'Open the menu';
-        $$('[data-cur-open]').forEach(function(b) {
+        $$('[data-cur-open]').forEach(function (b) {
             b.setAttribute('aria-expanded', String(id === 'currency'));
         });
         if (id) {
@@ -778,7 +717,7 @@
             s.classList.add('on');
             s.setAttribute('aria-hidden', 'false');
             wheel.on = false;
-            setTimeout(function() {
+            setTimeout(function () {
                 var f = $(id === 'currency' ? '.cur-opt[aria-checked="true"]' : '.menu-links a', s);
                 if (f) f.focus({
                     preventScroll: true
@@ -796,59 +735,40 @@
         consent = null,
         ckTimer;
     try {
-        consent = JSON.parse(sessionStorage.getItem(CONSENT_KEY));
-    } catch (e) {}
+        consent = JSON.parse(localStorage.getItem(CONSENT_KEY));
+    } catch (e) { }
     if (query.has('nocookies') && !consent) consent = {
         analytics: false
     };
 
     function runWaiting() {
-        waiting = waiting.filter(function(w) {
+        waiting = waiting.filter(function (w) {
             if (!consent || !consent[w[0]]) return true;
             w[1]();
             return false;
         });
     }
 
-    function buildCookies() {
-        var ck = document.createElement('section');
-        ck.className = 'ck';
-        ck.id = 'ck';
-        ck.setAttribute('aria-label', 'Cookies');
-        ck.inert = true;
-        ck.innerHTML = '<div class="piece"><div class="copy"><div><h2>Cookies, before you shop</h2><p>The shop needs a few cookies to hold your bag and take you through checkout. We would also like to count visits, and that one is up to you. Read the <a href="cookie-policy.html">cookie policy</a>.</p></div>' +
-            '<div class="two"><button class="btn white" type="button" data-all="1">Accept all</button><button class="btn white" type="button" data-all="0">Reject all</button></div></div></div>' +
-            '<button class="slice" type="button" data-cookies>' + ICON.right + '<b>Manage settings</b></button>';
-        var cks = document.createElement('div');
-        cks.className = 'pop cks';
-        cks.id = 'cookie-settings';
-        cks.setAttribute('role', 'dialog');
-        cks.setAttribute('aria-modal', 'true');
-        cks.setAttribute('aria-labelledby', 'cks-t');
-        cks.innerHTML = '<div class="card"><div class="side"><div><h2 class="h4" id="cks-t">Cookie settings</h2><p>Pick what we may use, then save it. The link at the foot of every page brings you back.</p></div><a href="cookie-policy.html">Read the cookie policy</a></div>' +
-            '<div class="rows"><div><div class="row"><div class="t"><h3 class="hs">Strictly necessary</h3><span class="tog locked"><span>Always on</span><i aria-hidden="true"></i></span></div><p class="b-s muted">These hold your bag and your currency, keep you logged in and see you through checkout.</p></div><hr class="rule" style="margin:24px 0">' +
-            '<div class="row"><div class="t"><h3 class="hs" id="ck-analytics">Analytics</h3><button class="tog" type="button" role="switch" aria-checked="false" aria-labelledby="ck-analytics" data-kind="analytics"><span>Off</span><i aria-hidden="true"></i></button></div><p class="b-s muted">These count visits and show us which pages need work. They do not tell us who you are.</p></div></div>' +
-            '<div class="btns"><button class="btn" type="button" data-save>Save my choices</button><button class="btn light" type="button" data-all="1">Accept all</button><button class="btn light" type="button" data-all="0">Reject all</button></div></div>' +
-            '<button class="x" type="button" data-close aria-label="Close">' + ICON.close + '</button></div>';
-        document.body.insertBefore(ck, document.body.firstChild);
-        document.body.appendChild(cks);
-        cks.addEventListener('cc:closed', function() {
+    function wireCookies() {
+        var cks = $('#cookie-settings');
+        if (!cks) return;
+        cks.addEventListener('cc:closed', function () {
             document.body.classList.remove('ck-hold');
         });
-        $$('.tog[data-kind]', cks).forEach(function(t) {
-            t.addEventListener('click', function() {
+        $$('.tog[data-kind]', cks).forEach(function (t) {
+            t.addEventListener('click', function () {
                 setTog(t, t.getAttribute('aria-checked') !== 'true');
             });
         });
-        $('[data-save]', cks).addEventListener('click', function() {
+        $('[data-save]', cks).addEventListener('click', function () {
             var c = {};
-            $$('.tog[data-kind]', cks).forEach(function(t) {
+            $$('.tog[data-kind]', cks).forEach(function (t) {
                 c[t.dataset.kind] = t.getAttribute('aria-checked') === 'true';
             });
             choose(c);
         });
-        $$('[data-all]').forEach(function(b) {
-            b.addEventListener('click', function() {
+        $$('[data-all]').forEach(function (b) {
+            b.addEventListener('click', function () {
                 choose(all(b.dataset.all === '1'));
             });
         });
@@ -861,7 +781,7 @@
 
     function all(v) {
         var c = {};
-        KINDS.forEach(function(k) {
+        KINDS.forEach(function (k) {
             c[k] = v;
         });
         return c;
@@ -892,7 +812,7 @@
         } else if (ck.classList.contains('on')) {
             ck.classList.add('go');
             ck.inert = true;
-            setTimeout(function() {
+            setTimeout(function () {
                 ck.classList.remove('on', 'go');
             }, still ? 0 : 1100);
         }
@@ -901,7 +821,7 @@
     function offerCookies() {
         clearTimeout(ckTimer);
         if (consent) return;
-        ckTimer = setTimeout(function() {
+        ckTimer = setTimeout(function () {
             showBanner(true);
         }, still ? 0 : 2800);
     }
@@ -910,15 +830,15 @@
         consent = c;
         clearTimeout(ckTimer);
         try {
-            sessionStorage.setItem(CONSENT_KEY, JSON.stringify(c));
-        } catch (e) {}
+            localStorage.setItem(CONSENT_KEY, JSON.stringify(c));
+        } catch (e) { }
         runWaiting();
         showBanner(false);
         popup.close('cookie-settings');
     }
 
     function openCookieSettings() {
-        $$('#cookie-settings .tog[data-kind]').forEach(function(t) {
+        $$('#cookie-settings .tog[data-kind]').forEach(function (t) {
             setTog(t, !!(consent && consent[t.dataset.kind]));
         });
         document.body.classList.add('ck-hold');
@@ -926,12 +846,12 @@
     }
 
     /* popups: over the live page, focus trapped, closed by the cross, Escape or a click outside */
-    var popup = (function() {
+    var popup = (function () {
         var stack = [],
             back = [];
 
         function focusables(el) {
-            return $$('a[href],button:not([disabled]),input:not([type=hidden]):not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])', el).filter(function(x) {
+            return $$('a[href],button:not([disabled]),input:not([type=hidden]):not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])', el).filter(function (x) {
                 return x.offsetParent !== null;
             });
         }
@@ -945,7 +865,7 @@
             el.classList.add('on');
             el.removeAttribute('aria-hidden');
             document.documentElement.style.overflow = 'hidden';
-            setTimeout(function() {
+            setTimeout(function () {
                 var f = focusables($('.card', el) || el);
                 if (f[0]) f[0].focus({
                     preventScroll: true
@@ -967,12 +887,12 @@
                 preventScroll: true
             });
         }
-        document.addEventListener('click', function(e) {
+        document.addEventListener('click', function (e) {
             var top = stack[stack.length - 1];
             if (!top) return;
             if (e.target === top || e.target.closest('[data-close]')) close();
         });
-        document.addEventListener('keydown', function(e) {
+        document.addEventListener('keydown', function (e) {
             var top = stack[stack.length - 1];
             if (!top) return;
             if (e.key === 'Escape') {
@@ -994,7 +914,7 @@
         return {
             open: open,
             close: close,
-            top: function() {
+            top: function () {
                 return stack[stack.length - 1];
             }
         };
@@ -1005,7 +925,7 @@
         on: false,
         y: 0
     };
-    addEventListener('wheel', function(e) {
+    addEventListener('wheel', function (e) {
         if (reduced || e.ctrlKey || e.defaultPrevented || openSheet || popup.top()) return;
         if (e.target.closest && e.target.closest('[data-own-wheel]')) return;
         var notch = e.deltaMode === 1 || (Math.abs(e.deltaY) >= 50 && Math.abs(e.deltaY) % 1 === 0 && !e.deltaX);
@@ -1022,10 +942,10 @@
     }, {
         passive: false
     });
-    addEventListener('keydown', function() {
+    addEventListener('keydown', function () {
         wheel.on = false;
     });
-    addEventListener('pointerdown', function() {
+    addEventListener('pointerdown', function () {
         wheel.on = false;
     });
 
@@ -1040,7 +960,7 @@
         var bar = nav.offsetHeight / 2,
             now = 'light';
         var phone = innerWidth <= 760;
-        $$('[data-tone],[data-tone-m]').forEach(function(s) {
+        $$('[data-tone],[data-tone-m]').forEach(function (s) {
             var r = s.getBoundingClientRect(),
                 t = (phone && s.dataset.toneM) || s.dataset.tone;
             if (!t) return;
@@ -1075,15 +995,15 @@
         c.animate(frames, {
             duration: 1100,
             easing: 'cubic-bezier(.45,0,.25,1)'
-        }).onfinish = function() {
+        }).onfinish = function () {
             c.remove();
             done();
         };
     }
 
     /* reveals, image fades and pictures that drift in their frames */
-    var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(list) {
-        list.forEach(function(e) {
+    var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (list) {
+        list.forEach(function (e) {
             if (!e.isIntersecting) return;
             e.target.classList.add('in');
             io.unobserve(e.target);
@@ -1095,12 +1015,12 @@
     }) : null;
 
     function watch(root) {
-        $$('[data-in]', root).forEach(function(el) {
+        $$('[data-in]', root).forEach(function (el) {
             if (still || !io) el.classList.add('in');
             else io.observe(el);
         });
-        $$('img.ldimg', root).forEach(function(img) {
-            var on = function() {
+        $$('img.ldimg', root).forEach(function (img) {
+            var on = function () {
                 img.classList.add('on');
             };
             if (img.complete && img.naturalWidth) on();
@@ -1117,7 +1037,7 @@
     var drifts = [];
 
     function collectDrifts() {
-        drifts = $$('.par[data-par]').map(function(p) {
+        drifts = $$('.par[data-par]').map(function (p) {
             return {
                 p: p,
                 box: p.parentNode,
@@ -1127,7 +1047,7 @@
     }
 
     function drift() {
-        drifts.forEach(function(q) {
+        drifts.forEach(function (q) {
             var r = q.box.getBoundingClientRect();
             if (r.bottom < -80 || r.top > innerHeight + 80) return;
             var room = r.height * .075,
@@ -1138,7 +1058,7 @@
 
     /* forms: the eye on every password, errors under the field */
     function wireForms(root) {
-        $$('input[type=password]', root).forEach(function(inp) {
+        $$('input[type=password]', root).forEach(function (inp) {
             if (inp.dataset.eye) return;
             inp.dataset.eye = '1';
             var b = document.createElement('button');
@@ -1146,7 +1066,7 @@
             b.className = 'eye';
             b.setAttribute('aria-label', 'Show password');
             b.innerHTML = ICON.eye;
-            b.addEventListener('click', function() {
+            b.addEventListener('click', function () {
                 var show = inp.type === 'password';
                 inp.type = show ? 'text' : 'password';
                 b.innerHTML = show ? ICON.eyeOff : ICON.eye;
@@ -1154,7 +1074,7 @@
             });
             inp.after(b);
         });
-        $$('.input select', root).forEach(function(s) {
+        $$('.input select', root).forEach(function (s) {
             if (!s.nextElementSibling) s.insertAdjacentHTML('afterend', ICON.chev);
         });
     }
@@ -1187,13 +1107,13 @@
             return;
         }
         document.documentElement.classList.add('leave');
-        setTimeout(function() {
+        setTimeout(function () {
             location.href = href;
         }, 300);
     }
-    addEventListener('pageshow', function() {
+    addEventListener('pageshow', function () {
         document.documentElement.classList.remove('leave');
-        requestAnimationFrame(function() {
+        requestAnimationFrame(function () {
             document.documentElement.classList.add('shown');
         });
     });
@@ -1201,6 +1121,7 @@
 
     function showTip(el, text) {
         var tip = $('#tip');
+        if (!tip) return;
         tip.textContent = text;
         tip.classList.add('on');
         var r = el.getBoundingClientRect(),
@@ -1209,11 +1130,11 @@
         tip.style.left = clamp(r.left + r.width / 2 - tip.offsetWidth / 2, 8, innerWidth - tip.offsetWidth - 8) + 'px';
         tip.style.top = top + 'px';
         clearTimeout(tipT);
-        tipT = setTimeout(function() {
+        tipT = setTimeout(function () {
             tip.classList.remove('on');
         }, 1600);
     }
-    document.addEventListener('click', function(e) {
+    document.addEventListener('click', function (e) {
         var t = e.target;
         if (t.closest('.burger')) {
             setSheet(openSheet === 'currency' && innerWidth <= 760 ? 'currency' : 'menu');
@@ -1231,7 +1152,7 @@
         var opt = t.closest('.cur-opt');
         if (opt) {
             setCurrency(opt.dataset.cur);
-            setTimeout(function() {
+            setTimeout(function () {
                 setSheet(null);
             }, still ? 0 : 260);
             return;
@@ -1260,7 +1181,7 @@
             return;
         }
         if (href.charAt(0) === '#' || a.target || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-        var here = location.pathname.split('/').pop() || 'index.html';
+        var here = location.pathname.split('/').pop() || 'index.php';
         if (href.split('#')[0] === here && href.indexOf('#') > -1) {
             if (openSheet) setSheet(null);
             return;
@@ -1271,7 +1192,7 @@
             go(href);
         }
     });
-    addEventListener('keydown', function(e) {
+    addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && openSheet && !popup.top()) setSheet(null);
     });
 
@@ -1295,40 +1216,40 @@
         }
         tone();
         if (!still) drift();
-        frames.forEach(function(f) {
+        frames.forEach(function (f) {
             f(now);
         });
         requestAnimationFrame(loop);
     })();
-    addEventListener('resize', function() {
+    addEventListener('resize', function () {
         placeBanner();
     });
 
     /* the console */
     var CC = window.CC = {
-        version: function() {
+        version: function () {
             return VERSION + ' ' + BUILT;
         },
-        state: function() {
+        state: function () {
             return JSON.parse(JSON.stringify(state));
         },
-        currency: function(code) {
+        currency: function (code) {
             return code ? setCurrency(String(code).toUpperCase()) : state.cur;
         },
         pay: pay,
         consent: {
-            get: function() {
+            get: function () {
                 return consent;
             },
-            run: function(kind, fn) {
+            run: function (kind, fn) {
                 waiting.push([kind, fn]);
                 runWaiting();
             },
-            reset: function() {
+            reset: function () {
                 consent = null;
                 try {
-                    sessionStorage.removeItem(CONSENT_KEY);
-                } catch (e) {}
+                    localStorage.removeItem(CONSENT_KEY);
+                } catch (e) { }
                 offerCookies();
             }
         },
@@ -1374,10 +1295,10 @@
         figures: figures,
         cardName: cardName,
         brands: BRANDS,
-        brand: function(s) {
+        brand: function (s) {
             return BY_SLUG[s] || null;
         },
-        card: function(c) {
+        card: function (c) {
             return BY_CODE[c] || null;
         },
         cardCurrencies: cardCurrencies,
@@ -1389,7 +1310,7 @@
         logoSvg: logoSvg,
         wordmark: wordmark,
         icon: ICON,
-        bag: function() {
+        bag: function () {
             return state.bag.slice();
         },
         setBag: setBag,
@@ -1402,18 +1323,19 @@
         order: order,
         sells: sells,
         addSell: addSell,
-        auth: function() {
+        auth: function () {
             return state.auth;
         },
         signIn: signIn,
         signOut: signOut,
         requireAuth: requireAuth,
         nextPage: nextPage,
-        seen: function(k, v) {
+        seen: function (k, v) {
             if (v === undefined) return state.seen[k];
             state.seen[k] = v;
             save();
         },
+        priceOf: priceOf,
         paintMoney: paintMoney,
         rollTo: rollTo,
         count: count,
@@ -1433,17 +1355,15 @@
     /* start */
     if (/^(details|orders|sell-requests|payment-complete|payment-failed)$/.test(page)) requireAuth();
     if (page === 'checkout' && query.get('pay') === 'fail') {
-        location.replace('payment-failed.html');
+        location.replace('payment-failed.php');
         return;
     }
     if (page === 'checkout' && !state.auth) {
-        location.replace('log-in.html?next=checkout.html');
+        location.replace('log-in.php?next=checkout.php');
         return;
     }
-    // a printed document such as the invoice carries no chrome
-    if (document.body.dataset.chrome !== 'none')
-        //buildChrome();
-        paintNav();
+    wireCookies();
+    paintNav();
     paintMoney();
     wireForms();
     watch();

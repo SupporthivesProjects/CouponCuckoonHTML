@@ -1,15 +1,12 @@
 (function () {
   var C = window.CC, $ = C.$, $$ = C.$$, clamp = C.clamp, span = C.span, still = C.still;
+  if (!$('#ring')) return; // the footer loads this file on every page; it only runs on Home
   var mobile = function () { return innerWidth <= 760; };
-
-  /* the arrows and icons */
-  $$('.arrow[data-dir]').forEach(function (b) { b.innerHTML = b.dataset.dir === '1' ? C.icon.right : C.icon.left; });
-  $$('.errands .ico').forEach(function (s) { s.outerHTML = C.icon.right; });
 
   /* the hero: a gift card shape fades up and grows in one move until the film fills the screen */
   var plate = $('#plate'), film = $('video', plate), copy = $('#hero-copy'), hero = $('.hero');
   var opening = !still, openAt = 0;
-  var stillImg = $('img', plate), stillReady = stillImg.decode ? stillImg.decode().catch(function () {}) : Promise.resolve();
+  var stillImg = $('img', plate), stillReady = stillImg.decode ? stillImg.decode().catch(function () { }) : Promise.resolve();
   // phones load no film until play is called, so play comes first and the film shows once it moves
   var rolling = false, asking = false;
   function playFilm() {
@@ -54,7 +51,7 @@
   }
 
   /* worked example: the figures count. It is only an example, so all three stay in the card's own dollars whatever the nav says */
-  var EXAMPLE = C.card('CC179-USD200'), EX = C.figures(EXAMPLE, EXAMPLE.cur);
+  var EXAMPLE = C.priceOf($('#example')), EX = C.figures(EXAMPLE, EXAMPLE.cur);
   function exampleFigures(animate) {
     if (animate) { C.count($('#ex-pay'), EX.value, EX.pay, 1700, EXAMPLE.cur); C.count($('#ex-save'), 0, EX.save, 1700, EXAMPLE.cur); }
     else { $('#ex-pay').textContent = C.money(EX.pay, EXAMPLE.cur); $('#ex-save').textContent = C.money(EX.save, EXAMPLE.cur); }
@@ -62,28 +59,22 @@
   $('.below .copy').addEventListener('cc:in', function () { setTimeout(function () { exampleFigures(true); }, still ? 0 : 650); });
 
   /* featured: a pinned carousel driven by the scroll or the arrows */
-  var FEATURED = ['CC002-USD200', 'CC101-EUR200', 'CC092-GBP60'];
   var ring = $('#ring'), stage = $('#stage'), pin = $('#pin'), studio = $('#studio'), lamp = $('#lamp');
-  var feat = [], gcs = [], N = FEATURED.length;
+  // the cards are in the HTML; each carries its name and price in its data attributes
+  var gcs = $$('.gc', ring), feat = gcs.map(C.priceOf), N = gcs.length;
   var w3 = { y: 0, stir: 0, f: 0, v: 0, extra: 0, at: -1, mx: 0, my: 0, tx: 0, ty: 0, over: false, cx: 0, cy: 0, gx: 24, gy: 0, go: .5 };
-  function buildRing() {
-    feat = FEATURED.map(C.card);
-    ring.innerHTML = feat.map(function (c) { return C.cardHtml(c, { glare: true, dim: true }); }).join('');
-    gcs = $$('.gc', ring);
-    gcs.forEach(function (g, i) {
-      g.addEventListener('click', function () {
-        if (mobile()) return;
-        var d = ((i - Math.round(w3.f)) % N + N) % N; if (d > N / 2) d -= N; w3.extra += d;
-      });
+  gcs.forEach(function (g, i) {
+    g.addEventListener('click', function () {
+      if (mobile()) return;
+      var d = ((i - Math.round(w3.f)) % N + N) % N; if (d > N / 2) d -= N; w3.extra += d;
     });
-    w3.at = -1; tell(current());
-  }
+  });
   function current() { return ((Math.round(w3.f) % N) + N) % N; }
   function tell(i) {
     if (i === w3.at) return;
     var first = w3.at < 0; w3.at = i;
     var c = feat[i], f = C.figures(c);
-    var now = { name: C.cardName(c), value: C.cardValue(c), pay: C.money(f.pay), save: C.money(f.save) };
+    var now = { name: gcs[i].dataset.name, value: C.money(c.value, c.cur), pay: C.money(f.pay), save: C.money(f.save) };
     $$('[data-g]').forEach(function (box, n) { if (first) box.innerHTML = ''; C.rollTo(box, now[box.dataset.g], n * 45); });
   }
   $$('.arrow[data-dir]').forEach(function (b) {
@@ -100,7 +91,7 @@
   pin.addEventListener('pointerleave', function () { w3.tx = w3.ty = 0; w3.over = false; });
   $('#feat-add').addEventListener('click', function () {
     var i = w3.at < 0 ? 0 : w3.at;
-    C.addLine({ code: feat[i].code, mode: 'me' }, gcs[i]);
+    C.addLine({ code: gcs[i].dataset.code, mode: 'me' }, gcs[i]);
   });
   function frameRing(snap) {
     if (mobile() || !gcs.length) return;
@@ -132,28 +123,8 @@
     lamp.style.transform = 'translate3d(' + (w3.mx + .5) * innerWidth + 'px,' + (w3.my + .5) * innerHeight + 'px,0)';
   }
 
-  /* more from the shop */
-  var MORE = [
-    ['CC042-USD70', 'shop-charlotte-tilbury', 'A red lipstick in a gold case', 823],
-    ['CC143-GBP100', 'shop-m-and-s', 'A soft cheese with grapes, figs and red wine', 746],
-    ['CC179-EUR150', 'shop-ralph-lauren', 'A white shirt and an oxblood tie on a hanger', 823],
-    ['CC108-GBP60', 'shop-john-lewis', 'Folded wool blankets on a chair under a lamp', 746]
-  ];
-  function buildMore() {
-    $('#more-row').innerHTML = MORE.map(function (m, i) {
-      return '<a class="pcard" href="gift-card.html?brand=' + C.card(m[0]).slug + '&amp;card=' + m[0] + '" style="--d:' + (i * .1) + 's" data-code="' + m[0] + '"><div class="pic"><img class="ldimg" src="./assets/site-assest/img/' + m[1] + '.webp" width="720" height="' + m[3] + '" alt="' + m[2] + '" loading="lazy"></div>' +
-        '<dl><div><dt><span data-f="name"></span></dt><dd data-f="face"></dd></div><div><dd class="p" data-f="pay" data-pre="You pay "></dd></div></dl></a>';
-    }).join('');
-    C.paintMoney($('#more-row')); C.watch($('#more-row').parentNode);
-  }
-
   /* shop by category: the picture changes as the pointer moves down the list */
-  var CATS = [['Fashion', 'cat-fashion', 'A lit shop window with dressed mannequins'], ['Health and beauty', 'cat-health-and-beauty', 'A red perfume bottle on dark fabric'], ['Restaurants and bars', 'cat-restaurants-and-bars', 'Friends eating by candlelight'], ['Home and garden', 'cat-home-and-garden', 'An armchair under a reading lamp at night'], ['Sport and outdoors', 'cat-sport-and-outdoors', 'A runner tying a shoe on a red track'], ['Kids and toys', 'cat-kids-and-toys', 'Wooden toy trucks on a table'], ['Gifts', 'cat-gifts', 'Hands tying a ribbon on a green gift box']];
   var list = $('#cat-list'), cpic = $('#cat-pic'), at = -1, top = 1;
-  list.innerHTML = CATS.map(function (c, i) {
-    return '<li class="fx" style="--d:' + (.1 + i * .06) + 's"><a href="gift-cards.html?cat=' + encodeURIComponent(c[0]) + '">' + c[0] + '<i>' + C.icon.right + '</i></a></li>';
-  }).join('');
-  cpic.innerHTML = CATS.map(function (c, i) { return '<img src="./assets/site-assest/img/' + c[1] + '.webp" width="960" height="1184" alt="' + c[2] + '"' + (i ? ' loading="lazy"' : '') + '>'; }).join('');
   var rows = $$('a', list), pics = $$('img', cpic);
   function pickCat(i) {
     if (i === at) return;
@@ -183,9 +154,9 @@
 
   /* everything that follows the scroll */
   C.onFrame(function () { frameHero(); frameRing(); frameSell(); });
-  function repaint() { buildRing(); buildMore(); C.paintMoney(); }
+  function repaint() { w3.at = -1; tell(current()); }
   document.addEventListener('cc:change', function (e) { if (e.detail === 'currency') repaint(); });
-  buildRing(); buildMore();
+  tell(current());
   $('#ex-pay').textContent = C.money(EX.value, EXAMPLE.cur);
   $('#ex-save').textContent = C.money(0, EXAMPLE.cur);
   if (still) exampleFigures(false);
