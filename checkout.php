@@ -1,4 +1,5 @@
 <?php include 'includes/header.php'; ?>
+
 <div class="checkout-main">
   <form class="co" id="co" data-tone="light" novalidate="" aria-labelledby="co-t">
     <div class="form">
@@ -6,53 +7,53 @@
         <h1 class="h1 ln" id="co-t">
           <span>Checkout</span>
         </h1>
-        <p class="steps fx" style="--d:.2s">
+        <p class="steps checkout_steps fx" style="--d:.2s">
           <span class="on" aria-current="step">Your details</span>
           <i aria-hidden="true">/</i>
           <span>Payment</span>
         </p>
       </div>
-      <div class="grid fx in" data-in="" style="--d:.1s">
+      <div class="grid checkout_grid fx in" data-in="" style="--d:.1s">
         <div class="field">
           <label for="f-name">Full name</label>
           <div class="input">
-            <input id="f-name" name="name" autocomplete="name" required="">
+            <input id="f-name" name="name" autocomplete="name" required="" placeholder="name">
           </div>
         </div>
         <div class="field">
           <label for="f-email">Email</label>
           <div class="input">
-            <input id="f-email" name="email" type="email" autocomplete="email" required="">
+            <input id="f-email" name="email" type="email" autocomplete="email" required="" placeholder="email">
           </div>
         </div>
         <div class="field">
           <label for="f-phone">Phone</label>
           <div class="input">
-            <input id="f-phone" name="phone" type="tel" autocomplete="tel" required="">
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" required="" placeholder="phone">
           </div>
         </div>
         <div class="field">
           <label for="f-dob">Date of birth</label>
           <div class="input">
-            <input id="f-dob" name="dob" autocomplete="bday" required="">
+            <input id="f-dob" name="dob" autocomplete="bday" required="" placeholder="date of birth">
           </div>
         </div>
         <div class="field">
           <label for="f-address">Address</label>
           <div class="input">
-            <input id="f-address" name="address" autocomplete="street-address" required="">
+            <input id="f-address" name="address" autocomplete="street-address" required="" placeholder="address">
           </div>
         </div>
         <div class="field">
           <label for="f-city">City</label>
           <div class="input">
-            <input id="f-city" name="city" autocomplete="address-level2" required="">
+            <input id="f-city" name="city" autocomplete="address-level2" required="" placeholder="city">
           </div>
         </div>
         <div class="field">
           <label for="f-postcode">Postcode</label>
           <div class="input">
-            <input id="f-postcode" name="postcode" autocomplete="postal-code" required="">
+            <input id="f-postcode" name="postcode" autocomplete="postal-code" required="" placeholder="postcode">
           </div>
         </div>
         <div class="field">
@@ -80,7 +81,7 @@
     </div>
     <aside class="sum" aria-label="Your order">
       <div class="top">
-        <div id="lines" class="top">
+        <div id="lines" class="top check_top_l">
           <div class="cline">
             <div>
               <h3 class="hs">IKEA £100</h3>
@@ -88,7 +89,7 @@
             </div>
             <span class="amt">£83.00</span>
           </div>
-          <hr class="rule on-dark">
+          <hr class="rule cart_rule on-dark">
           <div class="cline">
             <div>
               <h3 class="hs">Amazon £40</h3>
@@ -96,7 +97,7 @@
             </div>
             <span class="amt">£34.80</span>
           </div>
-          <hr class="rule on-dark">
+          <hr class="rule cart_rule on-dark">
           <div class="cline">
             <div>
               <h3 class="hs">adidas £75</h3>
@@ -105,11 +106,11 @@
             <span class="amt">£62.25</span>
           </div>
         </div>
-        <hr class="rule on-dark">
+        <hr class="rule cart_rule on-dark">
         <div class="code" id="code">
           <label for="f-code">Discount code</label>
           <div class="cin">
-            <input id="f-code" autocomplete="off" spellcheck="false" aria-describedby="code-msg">
+            <input id="f-code" class="check_last_input" autocomplete="off" spellcheck="false" aria-describedby="code-msg" placeholder="Enter code">
             <span class="act" id="code-ok">Applied</span>
             <button class="act" type="button" id="code-apply" hidden="">Apply</button>
           </div>
@@ -125,7 +126,7 @@
           <span id="off-lbl">Code CUCKOO5 takes off</span>
           <span id="t-off">£9.00</span>
         </div>
-        <hr class="rule on-dark">
+        <hr class="rule cart_rule on-dark">
         <div class="today">
           <p class="lbl-r">Total today</p>
           <p class="big" id="t-today">£171.05</p>
@@ -157,4 +158,5 @@
     </div>
   </form>
 </div>
+
 <?php include 'includes/footer.php'; ?>

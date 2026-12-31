@@ -1,4 +1,5 @@
 <?php include 'includes/header.php'; ?>
+
 <div>
   <section class="bag" id="bag" data-tone="light" aria-labelledby="bag-t">
     <div class="lines">
@@ -23,7 +24,7 @@
               <h2 class="h6">IKEA gift card</h2>
               <p class="b-s muted">For you, sent to your own email address</p>
             </div>
-            <div class="acts">
+            <div class="acts cart_acts">
               <a class="tap" href="gift-card.html?brand=ikea&amp;line=0" aria-label="Change the IKEA gift card">Change</a>
               <button class="tap" type="button" data-remove="0" aria-label="Remove the IKEA gift card">Remove</button>
             </div>
@@ -51,7 +52,7 @@
               <h2 class="h6">adidas gift card</h2>
               <p class="b-s muted">For you, sent to your own email address</p>
             </div>
-            <div class="acts">
+            <div class="acts cart_acts">
               <a class="tap" href="gift-card.html?brand=adidas&amp;line=1" aria-label="Change the adidas gift card">Change</a>
               <button class="tap" type="button" data-remove="1" aria-label="Remove the adidas gift card">Remove</button>
             </div>
@@ -79,7 +80,7 @@
               <h2 class="h6">Starbucks gift card</h2>
               <p class="b-s muted">For you, sent to your own email address</p>
             </div>
-            <div class="acts">
+            <div class="acts cart_acts">
               <a class="tap" href="gift-card.html?brand=starbucks&amp;line=2" aria-label="Change the Starbucks gift card">Change</a>
               <button class="tap" type="button" data-remove="2" aria-label="Remove the Starbucks gift card">Remove</button>
             </div>
@@ -92,63 +93,64 @@
         </article>
       </div>
     </div>
-    <aside class="sum" aria-label="Summary">
+    <aside class="sum cart_sum" aria-label="Summary">
       <div class="tot">
         <p class="lbl-r">Total at checkout</p>
         <p class="big" id="t-pay">£188.75</p>
       </div>
       <div class="rows">
-        <hr class="rule on-dark">
+        <hr class="rule on-dark cart_rule">
         <div class="srow">
           <span>Card value</span>
           <span id="t-value">£225.00</span>
         </div>
-        <hr class="rule on-dark">
+        <hr class="rule on-dark cart_rule">
         <div class="srow save">
           <span>You save</span>
           <span id="t-save">£36.25</span>
         </div>
-        <a class="btn white wide" href="checkout.html">Go to checkout</a>
-        <p class="note" id="next-note">Check your details next, then pay.</p>
+        <a class="btn white wide cart_btn" href="checkout.html">Go to checkout</a>
+        <p class="note cart_note" id="next-note">Check your details next, then pay.</p>
       </div>
     </aside>
   </section>
   <section class="empty" id="empty" data-tone="light" aria-labelledby="empty-t">
-  <div class="copy in" data-in="">
-    <div class="t">
-      <h1 class="h3 ln" id="empty-t">
-        <span>Nothing in your bag</span>
-      </h1>
-      <p class="b-l muted fx bal" style="--d:.2s">Pick a card before you go shopping and it waits for you here until you pay.</p>
+    <div class="copy in" data-in="">
+      <div class="t">
+        <h1 class="h3 ln" id="empty-t">
+          <span>Nothing in your bag</span>
+        </h1>
+        <p class="b-l muted fx bal" style="--d:.2s">Pick a card before you go shopping and it waits for you here until you pay.</p>
+      </div>
+      <div class="fx" style="--d:.35s">
+        <a class="btn" href="gift-cards.html">See all gift cards</a>
+      </div>
     </div>
-    <div class="fx" style="--d:.35s">
-      <a class="btn" href="gift-cards.html">See all gift cards</a>
+    <div class="cards in" id="empty-cards" data-in="" aria-hidden="true">
+      <div class="gc black" role="img" aria-label="adidas gift card, £75" data-code="CC002-GBP75">
+        <svg class="logo" viewBox="-0.000 3.948 24.000 16.104" preserveAspectRatio="xMinYMid meet" aria-hidden="true" style="width:119.2em;height:80.0em;top:36.5em">
+          <path d="M11.936 17.952c0-.644.517-1.16 1.162-1.16.644 0 1.16.516 1.16 1.16a1.157 1.157 0 01-1.16 1.161 1.157 1.157 0 01-1.162-1.16m4.724 0c0-.645.517-1.162 1.161-1.162s1.161.517 1.161 1.161-.517 1.161-1.16 1.161a1.157 1.157 0 01-1.162-1.16m-10.95 0c0-.645.517-1.162 1.161-1.162s1.16.517 1.16 1.161-.516 1.161-1.16 1.161a1.157 1.157 0 01-1.161-1.16m-4.724 0c0-.645.517-1.162 1.161-1.162s1.161.517 1.161 1.161a1.157 1.157 0 01-1.161 1.161 1.157 1.157 0 01-1.16-1.16m9.55-2.052h-1.01v4.063h1.01v-4.063zM3.3 19.964h1.01v-4.063H3.3v.326a2.087 2.087 0 00-1.2-.374c-1.162 0-2.1.938-2.1 2.1 0 1.168.938 2.099 2.1 2.099.445 0 .858-.135 1.2-.374v.286zm15.674 0h1.01v-4.063h-1.01v.326a2.087 2.087 0 00-1.2-.374c-1.162 0-2.1.938-2.1 2.1a2.092 2.092 0 002.1 2.099c.445 0 .858-.135 1.2-.374v.286zm1.384-1.32c.032.82.732 1.4 1.9 1.4.955 0 1.742-.414 1.742-1.328 0-.636-.358-1.01-1.185-1.17l-.644-.126c-.414-.08-.7-.16-.7-.406 0-.27.278-.39.628-.39.51 0 .716.255.732.557h1.018c-.056-.795-.692-1.328-1.718-1.328-1.057 0-1.686.58-1.686 1.336 0 .922.748 1.073 1.392 1.193l.533.095c.382.072.549.183.549.406 0 .199-.191.397-.645.397-.66 0-.874-.342-.882-.636h-1.034zM8.024 14.517v1.71a2.087 2.087 0 00-1.2-.374c-1.162 0-2.1.938-2.1 2.1 0 1.168.938 2.099 2.1 2.099.444 0 .858-.135 1.2-.374v.286h1.01v-5.447h-1.01zm6.226 0v1.71a2.087 2.087 0 00-1.2-.374c-1.161 0-2.1.938-2.1 2.1a2.092 2.092 0 002.1 2.099c.445 0 .858-.135 1.2-.374v.286h1.01v-5.447h-1.01zm-11.626-1.2l.684 1.2h4.716l-1.869-3.229-3.53 2.028zm7.913 2.21v-1.01h3.713l-3.96-6.855L6.751 9.69l2.776 4.827v1.01h1.01zm5.217-1.01h4.723L14.37 3.948l-3.531 2.036 4.915 8.533z"></path>
+        </svg>
+        <span class="tag">Gift card</span>
+        <span class="val">£75</span>
+        <svg class="mark" viewBox="0 0 72 48" aria-hidden="true">
+          <path d="M5 0H52.5L42.5 48H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5Z" fill="#E2BE84"></path>
+          <path d="M58.5 0H67a5 5 0 0 1 5 5V43a5 5 0 0 1-5 5H48.5L58.5 0Z" fill="#FFFFFF"></path>
+        </svg>
+      </div>
+      <div class="gc oxblood" role="img" aria-label="IKEA gift card, £100" data-code="CC101-GBP100">
+        <svg class="logo" viewBox="0 37.5 120 45" preserveAspectRatio="xMinYMid meet" aria-hidden="true" style="width:120.0em;height:45.0em;top:54.0em">
+          <path fill-rule="evenodd" d="M60.0104 82.5C25.1458 82.5 0 72.2917 0 60C0 47.7083 25.1615 37.5 60.0104 37.5C94.8542 37.5 120 47.7083 120 60C120 72.2917 94.875 82.5 60.0104 82.5ZM58.8385 50.9271H80.5885V55.9479C80.0521 55.7031 79.5312 55.7031 78.9948 55.7031H69.8385V58.099H78.6354V61.9115H69.8385V64.2917H78.9948C79.5312 64.2917 80.0521 64.2917 80.5885 64.0312V69.0677H58.8385C59.1094 68.5417 59.1094 68.0365 59.1094 67.5104V52.5C59.1094 51.974 59.1094 51.4688 58.8385 50.9271ZM21.9844 52.5V67.5052C21.9844 68.0312 21.9844 68.5365 22.2552 69.0625H10C10.2708 68.5365 10.2708 68.0312 10.2708 67.5052V52.5C10.2708 51.974 10.2708 51.4687 10 50.9427H22.2552C21.9844 51.4687 21.9844 51.974 21.9844 52.5ZM55.5625 67.5052C55.9583 68.0625 56.3854 68.5885 56.8906 69.0625H43.3594C43.3594 68.5365 42.8385 67.4687 42.2656 66.6302C41.6927 65.7917 38.5937 61.1927 38.5937 61.1927V67.5052C38.5937 68.0312 38.5938 68.5365 38.8646 69.0625H27.5937C27.8646 68.5365 27.8646 68.0312 27.8646 67.5052V52.5C27.8646 51.974 27.8646 51.4687 27.5937 50.9427H38.8646C38.5938 51.4687 38.5937 51.974 38.5937 52.5V59.0573C38.5937 59.0573 42.1927 54.474 43.0208 53.4063C43.6458 52.6042 44.4167 51.4635 44.4167 50.9427H56.1719C55.3646 51.4687 54.4687 52.4115 53.7344 53.2865L49.4323 58.4115C49.4323 58.4115 54.8437 66.474 55.5625 67.5052ZM104.006 52.5C103.816 51.974 103.541 51.4688 103.681 50.9427H88.6099C88.6799 51.4688 88.49 51.974 88.3002 52.5L82.9551 67.5052C82.7885 68.0757 82.5132 68.6054 82.1458 69.0625H91.0627C90.9928 68.5365 91.1826 68.0313 91.3524 67.5052C91.5223 66.9792 91.7121 66.474 91.7121 66.474L91.817 66.1927H98.3311L98.436 66.4531C98.6758 67.0677 98.8506 67.4844 98.8506 67.4844C99.0554 68.0104 99.2453 68.5156 99.1953 69.0417H110.5C110.118 68.589 109.831 68.0587 109.656 67.4844C107.783 62.4852 105.9 57.4904 104.006 52.5ZM93.1808 62.3594C93.9551 60.1719 94.6245 58.3386 94.6744 58.1615C94.8143 57.7761 94.9142 57.375 94.9841 56.974C95.0691 57.375 95.189 57.7761 95.3288 58.1615L96.9074 62.3594H93.1808Z"></path>
+        </svg>
+        <span class="tag">Gift card</span>
+        <span class="val">£100</span>
+        <svg class="mark" viewBox="0 0 72 48" aria-hidden="true">
+          <path d="M5 0H52.5L42.5 48H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5Z" fill="#E2BE84"></path>
+          <path d="M58.5 0H67a5 5 0 0 1 5 5V43a5 5 0 0 1-5 5H48.5L58.5 0Z" fill="#FFFFFF"></path>
+        </svg>
+      </div>
     </div>
-  </div>
-  <div class="cards in" id="empty-cards" data-in="" aria-hidden="true">
-    <div class="gc black" role="img" aria-label="adidas gift card, £75" data-code="CC002-GBP75">
-      <svg class="logo" viewBox="-0.000 3.948 24.000 16.104" preserveAspectRatio="xMinYMid meet" aria-hidden="true" style="width:119.2em;height:80.0em;top:36.5em">
-        <path d="M11.936 17.952c0-.644.517-1.16 1.162-1.16.644 0 1.16.516 1.16 1.16a1.157 1.157 0 01-1.16 1.161 1.157 1.157 0 01-1.162-1.16m4.724 0c0-.645.517-1.162 1.161-1.162s1.161.517 1.161 1.161-.517 1.161-1.16 1.161a1.157 1.157 0 01-1.162-1.16m-10.95 0c0-.645.517-1.162 1.161-1.162s1.16.517 1.16 1.161-.516 1.161-1.16 1.161a1.157 1.157 0 01-1.161-1.16m-4.724 0c0-.645.517-1.162 1.161-1.162s1.161.517 1.161 1.161a1.157 1.157 0 01-1.161 1.161 1.157 1.157 0 01-1.16-1.16m9.55-2.052h-1.01v4.063h1.01v-4.063zM3.3 19.964h1.01v-4.063H3.3v.326a2.087 2.087 0 00-1.2-.374c-1.162 0-2.1.938-2.1 2.1 0 1.168.938 2.099 2.1 2.099.445 0 .858-.135 1.2-.374v.286zm15.674 0h1.01v-4.063h-1.01v.326a2.087 2.087 0 00-1.2-.374c-1.162 0-2.1.938-2.1 2.1a2.092 2.092 0 002.1 2.099c.445 0 .858-.135 1.2-.374v.286zm1.384-1.32c.032.82.732 1.4 1.9 1.4.955 0 1.742-.414 1.742-1.328 0-.636-.358-1.01-1.185-1.17l-.644-.126c-.414-.08-.7-.16-.7-.406 0-.27.278-.39.628-.39.51 0 .716.255.732.557h1.018c-.056-.795-.692-1.328-1.718-1.328-1.057 0-1.686.58-1.686 1.336 0 .922.748 1.073 1.392 1.193l.533.095c.382.072.549.183.549.406 0 .199-.191.397-.645.397-.66 0-.874-.342-.882-.636h-1.034zM8.024 14.517v1.71a2.087 2.087 0 00-1.2-.374c-1.162 0-2.1.938-2.1 2.1 0 1.168.938 2.099 2.1 2.099.444 0 .858-.135 1.2-.374v.286h1.01v-5.447h-1.01zm6.226 0v1.71a2.087 2.087 0 00-1.2-.374c-1.161 0-2.1.938-2.1 2.1a2.092 2.092 0 002.1 2.099c.445 0 .858-.135 1.2-.374v.286h1.01v-5.447h-1.01zm-11.626-1.2l.684 1.2h4.716l-1.869-3.229-3.53 2.028zm7.913 2.21v-1.01h3.713l-3.96-6.855L6.751 9.69l2.776 4.827v1.01h1.01zm5.217-1.01h4.723L14.37 3.948l-3.531 2.036 4.915 8.533z"></path>
-      </svg>
-      <span class="tag">Gift card</span>
-      <span class="val">£75</span>
-      <svg class="mark" viewBox="0 0 72 48" aria-hidden="true">
-        <path d="M5 0H52.5L42.5 48H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5Z" fill="#E2BE84"></path>
-        <path d="M58.5 0H67a5 5 0 0 1 5 5V43a5 5 0 0 1-5 5H48.5L58.5 0Z" fill="#FFFFFF"></path>
-      </svg>
-    </div>
-    <div class="gc oxblood" role="img" aria-label="IKEA gift card, £100" data-code="CC101-GBP100">
-      <svg class="logo" viewBox="0 37.5 120 45" preserveAspectRatio="xMinYMid meet" aria-hidden="true" style="width:120.0em;height:45.0em;top:54.0em">
-        <path fill-rule="evenodd" d="M60.0104 82.5C25.1458 82.5 0 72.2917 0 60C0 47.7083 25.1615 37.5 60.0104 37.5C94.8542 37.5 120 47.7083 120 60C120 72.2917 94.875 82.5 60.0104 82.5ZM58.8385 50.9271H80.5885V55.9479C80.0521 55.7031 79.5312 55.7031 78.9948 55.7031H69.8385V58.099H78.6354V61.9115H69.8385V64.2917H78.9948C79.5312 64.2917 80.0521 64.2917 80.5885 64.0312V69.0677H58.8385C59.1094 68.5417 59.1094 68.0365 59.1094 67.5104V52.5C59.1094 51.974 59.1094 51.4688 58.8385 50.9271ZM21.9844 52.5V67.5052C21.9844 68.0312 21.9844 68.5365 22.2552 69.0625H10C10.2708 68.5365 10.2708 68.0312 10.2708 67.5052V52.5C10.2708 51.974 10.2708 51.4687 10 50.9427H22.2552C21.9844 51.4687 21.9844 51.974 21.9844 52.5ZM55.5625 67.5052C55.9583 68.0625 56.3854 68.5885 56.8906 69.0625H43.3594C43.3594 68.5365 42.8385 67.4687 42.2656 66.6302C41.6927 65.7917 38.5937 61.1927 38.5937 61.1927V67.5052C38.5937 68.0312 38.5938 68.5365 38.8646 69.0625H27.5937C27.8646 68.5365 27.8646 68.0312 27.8646 67.5052V52.5C27.8646 51.974 27.8646 51.4687 27.5937 50.9427H38.8646C38.5938 51.4687 38.5937 51.974 38.5937 52.5V59.0573C38.5937 59.0573 42.1927 54.474 43.0208 53.4063C43.6458 52.6042 44.4167 51.4635 44.4167 50.9427H56.1719C55.3646 51.4687 54.4687 52.4115 53.7344 53.2865L49.4323 58.4115C49.4323 58.4115 54.8437 66.474 55.5625 67.5052ZM104.006 52.5C103.816 51.974 103.541 51.4688 103.681 50.9427H88.6099C88.6799 51.4688 88.49 51.974 88.3002 52.5L82.9551 67.5052C82.7885 68.0757 82.5132 68.6054 82.1458 69.0625H91.0627C90.9928 68.5365 91.1826 68.0313 91.3524 67.5052C91.5223 66.9792 91.7121 66.474 91.7121 66.474L91.817 66.1927H98.3311L98.436 66.4531C98.6758 67.0677 98.8506 67.4844 98.8506 67.4844C99.0554 68.0104 99.2453 68.5156 99.1953 69.0417H110.5C110.118 68.589 109.831 68.0587 109.656 67.4844C107.783 62.4852 105.9 57.4904 104.006 52.5ZM93.1808 62.3594C93.9551 60.1719 94.6245 58.3386 94.6744 58.1615C94.8143 57.7761 94.9142 57.375 94.9841 56.974C95.0691 57.375 95.189 57.7761 95.3288 58.1615L96.9074 62.3594H93.1808Z"></path>
-      </svg>
-      <span class="tag">Gift card</span>
-      <span class="val">£100</span>
-      <svg class="mark" viewBox="0 0 72 48" aria-hidden="true">
-        <path d="M5 0H52.5L42.5 48H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5Z" fill="#E2BE84"></path>
-        <path d="M58.5 0H67a5 5 0 0 1 5 5V43a5 5 0 0 1-5 5H48.5L58.5 0Z" fill="#FFFFFF"></path>
-      </svg>
-    </div>
-  </div>
-</section>
+  </section>
 </div>
+
 <?php include 'includes/footer.php'; ?>
