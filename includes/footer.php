@@ -227,8 +227,13 @@
                 let saved = null;
                 try { saved = JSON.parse(localStorage.getItem('consent')); } catch {}
 
-                if (saved) consent = saved;
-                else setTimeout(() => banner.classList.add('on'), 2000);
+                if (typeof saved?.analytics === 'boolean') {
+                    consent = saved;
+                    banner.classList.remove('on');
+                } 
+                else {
+                    setTimeout(() => banner.classList.add('on'), 2000);
+                }
 
                 banner.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
                     banner.inert = true;
@@ -236,7 +241,7 @@
                     if (btn.hasAttribute('data-all')) {
                     consent = { analytics: btn.dataset.all === '1' };
                     try { localStorage.setItem('consent', JSON.stringify(consent)); } catch {}
-                    banner.classList.remove('on');
+                      banner.classList.remove('on');
                     }
                 }));
             });
