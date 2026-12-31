@@ -12,6 +12,7 @@
     <link rel="icon" href="./assets/site-assest/img/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="./assets/site-assest/img/favicon-192.png" type="image/png" sizes="32x32">
     <link rel="stylesheet" href="./assets/devcss/mainBase.css">
+    <link rel="stylesheet" href="./assets/site-assest/css/shop.css">
     <script>document.documentElement.classList.add('gg-js')</script>
     <script>(function (d) { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; if ('onpagereveal' in window && location.protocol !== 'file:') { var s = d.createElement('style'); s.textContent = '@view-transition{navigation:auto}'; d.head.appendChild(s); } else d.documentElement.classList.add('fade'); })(document);</script>
   </head>

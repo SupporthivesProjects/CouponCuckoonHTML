@@ -376,6 +376,8 @@ html.fade.leave body {
   text-transform: uppercase;
   white-space: nowrap;
   transition: color 0.45s var(--soft);
+  border-radius: 0px;
+  border: none;
 }
 .btn::before {
   content: "";
