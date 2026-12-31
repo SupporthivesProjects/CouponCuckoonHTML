@@ -7890,7 +7890,7 @@ button.ul-l {
     min-width: 0;
   }
 }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion:reduce) {
   .shero .pic img,
   .art .gc {
     transform: none !important;
