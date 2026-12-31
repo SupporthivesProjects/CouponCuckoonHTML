@@ -1,7 +1,8 @@
 <?php include 'includes/header.php'; ?>
+
 <div>
   <section class="hero" data-tone="pic" aria-labelledby="fail-t">
-    <div class="pic">
+    <div class="pic pay_failed_pic">
       <img class="cover ldimg" src="assets/site-assest/img/payment-failed-shutter.webp" width="2560" height="960" alt="A closed shop shutter, black with red stripes">
     </div>
     <div class="copy" data-hero-words data-in>
@@ -13,11 +14,11 @@
       </div>
       <div class="t">
         <h1 class="h2" id="fail-t">
-          <span class="ln" style="--d:.3s">
+          <span class="ln pay_fail_span" style="--d:.3s">
             <span>The payment did not go through</span>
           </span>
         </h1>
-        <p class="b-l fx bal" style="--d:.5s">No order has been made and your bag is just as you left it. Try the same card again, or pay with a different one.</p>
+        <p class="b-l fx bal pay_fail_p" style="--d:.5s">No order has been made and your bag is just as you left it. Try the same card again, or pay with a different one.</p>
       </div>
       <div class="btns fx" style="--d:.65s">
         <a class="btn white" href="checkout.html">Try again</a>
@@ -26,7 +27,7 @@
     </div>
   </section>
   <section class="check" data-tone="light" aria-labelledby="check-t">
-    <div class="head" data-in>
+    <div class="head w-100" data-in>
       <h2 class="h3 ln" id="check-t">
         <span>Worth checking</span>
       </h2>
@@ -34,7 +35,7 @@
         <a class="btn" href="contact.html">Contact us</a>
       </div>
     </div>
-    <ul class="reasons" data-in>
+    <ul class="reasons w-100" data-in>
       <li style="--d:0s">
         <div class="fx" style="--d:.2s">
           <h3 class="hs">The card details</h3>
@@ -57,4 +58,5 @@
     <a class="btn btn-m" href="contact.html">Contact us</a>
   </section>
 </div>
+
 <?php include 'includes/footer.php'; ?>

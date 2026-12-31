@@ -1,0 +1,129 @@
+.cart_sum {
+    gap: 48px !important;
+}
+
+.cart_rule {
+    opacity: unset !important;
+}
+
+.cart_btn {
+    border-radius: 0px !important;
+}
+
+.cart_btn:hover {
+    border: none !important;
+}
+
+.cart_note {
+    color: #fff !important;
+}
+
+.checkout_steps {
+    position: unset !important;
+}
+
+.checkout_grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 20px 24px !important;
+}
+
+.checkout_grid input::placeholder {
+    color: #101010 !important;
+}
+
+.check_last_input::placeholder {
+    color: #fff !important;
+}
+
+.check_comp_stage {
+    background: unset !important;
+}
+
+.pay_comp_oxblood {
+    opacity: 1 !important;
+    transform: rotate(var(--r)) !important;
+}
+
+.pay_comp_bal {
+    text-align: start !important;
+}
+
+.pay_check_dl {
+    margin-bottom: 0px !important;
+    gap: 0px !important;
+}
+
+.pay_check_dl dd {
+    margin-bottom: 0px !important;
+}
+
+.pay_failed_pic {
+    height: 100% !important;
+}
+
+.pay_fail_span span {
+    text-align: start !important;
+}
+
+.pay_fail_p {
+    text-align: start !important;
+}
+
+@media only screen and (max-width: 600px) {
+    .checkout_steps {
+        padding: 0px !important;
+        flex-direction: row !important;
+    }
+
+    .checkout_grid {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+    }
+
+    .check_top_l .amt {
+        font: 500 28px / 1.1 var(--cond) !important;
+        letter-spacing: 0.01em !important;
+        white-space: nowrap !important;
+        background: none !important;
+        color: #fff !important;
+        border: none !important;
+    }
+
+    .cart_rule {
+        margin: 0% !important;
+    }
+
+    .cart_acts {
+        justify-content: flex-start !important;
+        flex-direction: row !important;
+    }
+
+    .cart_sum {
+        gap: 32px !important;
+    }
+
+    .pay_failed_pic {
+        height: 300px !important;
+    }
+}
+
+@media only screen and (min-width: 780px) and (max-width:991px) {}
+
+@media only screen and (min-width: 992px) and (max-width: 1151px) {}
+
+@media only screen and (min-width: 1152px) and (max-width:1279px) {}
+
+
+@media only screen and (min-width: 1280px) and (max-width:1348px) {}
+
+@media only screen and (min-width: 1349px) and (max-width:1439px) {}
+
+@media only screen and (min-width: 1440px) and (max-width:1499px) {}
+
+@media only screen and (min-width: 1500px) and (max-width:1599px) {}
+
+@media only screen and (min-width: 1600px) and (max-width:1699px) {}
+
+@media only screen and (min-width: 1700px) and (max-width:1799px) {}
+
+@media only screen and (min-width: 1800px) and (max-width:1919px) {}
