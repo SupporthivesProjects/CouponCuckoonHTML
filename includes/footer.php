@@ -53,7 +53,7 @@
                 </div>
             </div>
         </footer>
-        <section class="ck on" id="ck" aria-label="Cookies">
+        <section class="ck" id="ck" aria-label="Cookies">
                 <div class="piece">
                     <div class="copy">
                     <div>
@@ -219,6 +219,27 @@
                 });
             });
             AOS.init();
+        </script>
+        <script>
+            window.addEventListener('load', () => {
+                const banner = document.getElementById('ck');
+                let consent = { analytics: false };
+                let saved = null;
+                try { saved = JSON.parse(localStorage.getItem('consent')); } catch {}
+
+                if (saved) consent = saved;
+                else setTimeout(() => banner.classList.add('on'), 2000);
+
+                banner.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+                    banner.inert = true;
+
+                    if (btn.hasAttribute('data-all')) {
+                    consent = { analytics: btn.dataset.all === '1' };
+                    try { localStorage.setItem('consent', JSON.stringify(consent)); } catch {}
+                    banner.classList.remove('on');
+                    }
+                }));
+            });
         </script>
    </body>
     </html>
