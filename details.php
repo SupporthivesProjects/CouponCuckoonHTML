@@ -41,60 +41,60 @@
     </div>
   </section>
   <section class="block" data-tone="light" aria-labelledby="about-t">
-    <div class="side" data-in="">
+    <div class="side gap-16" data-in="">
       <h2 class="h4 ln" id="about-t">
         <span>About you</span>
       </h2>
       <p class="b-r muted bal fx" style="--d:.15s">We fill these in for you at checkout, so you type them once and then never again.</p>
     </div>
     <form class="fields fx" id="about-form" novalidate="" data-in="" style="--d:.15s">
-      <div class="row">
+      <div class="row  row-line">
         <div class="field">
           <label for="d-name">Full name</label>
           <div class="input">
-            <input id="d-name" autocomplete="name">
+            <input id="d-name" autocomplete="name" placeholder="John Smith">
           </div>
         </div>
         <div class="field">
           <label for="d-email">Email</label>
           <div class="input">
-            <input id="d-email" type="email" autocomplete="email">
+            <input id="d-email" type="email" autocomplete="email" placeholder="john@example.com">
           </div>
         </div>
       </div>
-      <div class="row">
+      <div class="row row-line">
         <div class="field">
           <label for="d-phone">Phone</label>
           <div class="input">
-            <input id="d-phone" type="tel" autocomplete="tel">
+            <input id="d-phone" type="tel" autocomplete="tel" placeholder="+44 7700 900123">
           </div>
         </div>
         <div class="field">
           <label for="d-dob">Date of birth</label>
           <div class="input">
-            <input id="d-dob" inputmode="numeric" autocomplete="bday">
+            <input id="d-dob" inputmode="numeric" autocomplete="bday" placeholder="12 / 05 / 1990">
           </div>
         </div>
       </div>
-      <div class="row">
+      <div class="row row-line">
         <div class="field">
           <label for="d-address">Address</label>
           <div class="input">
-            <input id="d-address" autocomplete="street-address">
+            <input id="d-address" autocomplete="street-address" placeholder="14 Birch Lane">
           </div>
         </div>
         <div class="field">
           <label for="d-city">City</label>
           <div class="input">
-            <input id="d-city" autocomplete="address-level2">
+            <input id="d-city" autocomplete="address-level2" placeholder="Bristol">
           </div>
         </div>
       </div>
-      <div class="row">
+      <div class="row row-line">
         <div class="field">
           <label for="d-postcode">Postcode</label>
           <div class="input">
-            <input id="d-postcode" autocomplete="postal-code">
+            <input id="d-postcode" autocomplete="postal-code" placeholder="BS1 4DJ">
           </div>
         </div>
         <div class="field">
@@ -120,22 +120,22 @@
         </div>
       </div>
       <div>
-        <button class="btn" type="submit">Save my details</button>
+        <button class="btn dash-btn" type="submit">Save my details</button>
       </div>
     </form>
   </section>
-  <section class="block pw" data-tone="light" aria-labelledby="pw-t">
-    <div class="side" data-in="">
+  <section class="block pw pt-0" data-tone="light" aria-labelledby="pw-t">
+    <div class="side gap-16" data-in="">
       <h2 class="h4 ln" id="pw-t">
         <span>Your password</span>
       </h2>
       <p class="b-r muted bal fx" style="--d:.15s">Change it here whenever you like. You will need your current password as well.</p>
     </div>
-    <form class="fields fx" id="pw-form" novalidate="" data-in="" style="--d:.15s">
-      <div class="field">
+    <form class="fields fx mt-0" id="pw-form" novalidate="" data-in="" style="--d:.15s">
+      <div class="field fieldzz">
         <label for="p-now">Current password</label>
         <div class="input">
-          <input id="p-now" type="password" autocomplete="current-password" data-eye="1">
+          <input id="p-now" type="password" autocomplete="current-password" data-eye="1" placeholder="••••••••••">
           <button type="button" class="eye" aria-label="Show password">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
               <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
@@ -144,11 +144,11 @@
           </button>
         </div>
       </div>
-      <div class="row">
+      <div class="row row-line">
         <div class="field">
           <label for="p-new">New password</label>
           <div class="input">
-            <input id="p-new" type="password" autocomplete="new-password" data-eye="1">
+            <input id="p-new" type="password" autocomplete="new-password" data-eye="1" placeholder="••••••••••">
             <button type="button" class="eye" aria-label="Show password">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
                 <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
@@ -161,7 +161,7 @@
         <div class="field">
           <label for="p-again">Confirm new password</label>
           <div class="input">
-            <input id="p-again" type="password" autocomplete="new-password" data-eye="1">
+            <input id="p-again" type="password" autocomplete="new-password" data-eye="1" placeholder="••••••••••">
             <button type="button" class="eye" aria-label="Show password">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
                 <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
@@ -172,9 +172,98 @@
         </div>
       </div>
       <div>
-        <button class="btn" type="submit">Change my password</button>
+        <button class="btn dash-btn" type="submit">Change my password</button>
       </div>
     </form>
   </section>
 </div>
+
+
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const dropdown = document.querySelector("#adrop");
+
+    if (!dropdown) return;
+
+    const toggle = dropdown.querySelector("button[aria-controls='adrop-list']");
+    const list = dropdown.querySelector("#adrop-list");
+    const items = list.querySelectorAll("a, button");
+
+    function openDropdown() {
+        dropdown.classList.add("active");
+        toggle.setAttribute("aria-expanded", "true");
+
+        items.forEach(item => {
+            item.setAttribute("tabindex", "0");
+        });
+    }
+
+    function closeDropdown() {
+        dropdown.classList.remove("active");
+        toggle.setAttribute("aria-expanded", "false");
+
+        items.forEach(item => {
+            item.setAttribute("tabindex", "-1");
+        });
+    }
+
+    toggle.addEventListener("click", function () {
+        const isOpen = toggle.getAttribute("aria-expanded") === "true";
+
+        if (isOpen) {
+            closeDropdown();
+        } else {
+            openDropdown();
+        }
+    });
+
+    // Close when clicking outside
+    document.addEventListener("click", function (e) {
+        if (!dropdown.contains(e.target)) {
+            closeDropdown();
+        }
+    });
+
+    // Close on Escape
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+            closeDropdown();
+            toggle.focus();
+        }
+    });
+});
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+
+    const passwordFields = document.querySelectorAll('#pw-form .input');
+
+    passwordFields.forEach(function (field) {
+
+        const input = field.querySelector('input[data-eye]');
+        const eyeBtn = field.querySelector('.eye');
+
+        if (!input || !eyeBtn) return;
+
+        eyeBtn.addEventListener('click', function () {
+
+            const isPassword = input.type === 'password';
+
+            input.type = isPassword ? 'text' : 'password';
+
+            eyeBtn.setAttribute(
+                'aria-label',
+                isPassword ? 'Hide password' : 'Show password'
+            );
+
+        });
+
+    });
+
+});
+</script>
+
 <?php include 'includes/footer.php'; ?>

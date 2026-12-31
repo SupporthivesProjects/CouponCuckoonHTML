@@ -135,4 +135,63 @@
     <div class="pair" id="pair" data-in=""></div>
   </section>
 </div>
+
+
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const dropdown = document.querySelector("#adrop");
+
+    if (!dropdown) return;
+
+    const toggle = dropdown.querySelector("button[aria-controls='adrop-list']");
+    const list = dropdown.querySelector("#adrop-list");
+    const items = list.querySelectorAll("a, button");
+
+    function openDropdown() {
+        dropdown.classList.add("active");
+        toggle.setAttribute("aria-expanded", "true");
+
+        items.forEach(item => {
+            item.setAttribute("tabindex", "0");
+        });
+    }
+
+    function closeDropdown() {
+        dropdown.classList.remove("active");
+        toggle.setAttribute("aria-expanded", "false");
+
+        items.forEach(item => {
+            item.setAttribute("tabindex", "-1");
+        });
+    }
+
+    toggle.addEventListener("click", function () {
+        const isOpen = toggle.getAttribute("aria-expanded") === "true";
+
+        if (isOpen) {
+            closeDropdown();
+        } else {
+            openDropdown();
+        }
+    });
+
+    // Close when clicking outside
+    document.addEventListener("click", function (e) {
+        if (!dropdown.contains(e.target)) {
+            closeDropdown();
+        }
+    });
+
+    // Close on Escape
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+            closeDropdown();
+            toggle.focus();
+        }
+    });
+});
+</script>
+
 <?php include 'includes/footer.php'; ?>

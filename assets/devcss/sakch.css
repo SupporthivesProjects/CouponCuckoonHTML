@@ -1,7 +1,65 @@
-.cart-box{
-    padding-bottom: 80px !important;
+#pw-form .eye {
+    cursor: pointer;
 }
 
+#pw-form .eye svg {
+    width: 20px;
+    height: 20px;
+    transition: opacity 0.2s ease;
+}
+
+#pw-form .eye:hover svg {
+    opacity: 0.65;
+}
+
+#adrop {
+    position: relative;
+}
+
+#adrop .list {
+    display: none;
+    top: 105%;
+    right: 0;
+    width: 100%;
+}
+
+#adrop.active .list {
+    display: block;
+}
+
+#adrop > button svg {
+    transition: transform 0.3s ease;
+}
+
+#adrop.active > button svg {
+    transform: rotate(180deg);
+}
+.row-line{
+    flex:1 !important;
+    
+}
+.row-line .field{
+    width: auto !important;
+    flex: 1 !important;
+    /* padding: 0px !important; */
+}
+.mt-0{
+    margin-top: 0px !important;
+}
+.row-line .field .input input::placeholder,.fieldzz input::placeholder{
+    color: var(--brand-black, #101010) !important;
+font-family: Inter !important;
+font-size: 16px !important;
+font-style: normal;
+font-weight: 400 !important;
+line-height: 160% !important; 
+}
+.dash-btn{
+    border-radius: 0px !important;
+}
+.gap-16{
+    gap: 16px !important;
+}
 
 @media screen and (max-width:800px){
     .mb-0{
@@ -10,4 +68,16 @@
     .cart-box {
     padding-bottom: 32px !important;
 }
+
+.row-line{
+    flex-direction: column !important;
+    gap: 20px !important;
+}
+.mt-0{
+    padding-top: 0px !important;
+}
+.dash-btn{
+    width: 100% !important;
+}
+
 }
