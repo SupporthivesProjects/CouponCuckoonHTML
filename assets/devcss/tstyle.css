@@ -33,6 +33,14 @@
     gap: 40px!important;
     padding: calc(104 * var(--u)) var(--gut)!important;
 }
+.different_stykles_fullt {
+        align-items: flex-start!important;
+}
+.dif_height_sell_first {
+    height: calc(800 * var(--u));
+}
+
+
 @media only screen and (max-width: 700px) {
     .mobile_nonet {
         display: none;
@@ -44,6 +52,9 @@
     .dif_height_faq {
         height: 300px!important;
     }
+    .dif_height_contact {
+        height: 320px!important;
+    }
     .dif_col_css_t {
         padding: 0px!important;
         gap: 0px!important;
@@ -52,6 +63,16 @@
         gap: 24px!important;
         padding: 56px 24px!important;
     }
+    .dif_height_sell {
+            height: 400px!important;
+    }
+    .dif_height_sell2 {
+        height: 340px!important;
+    }
+    .dif_height_sell_first{
+            height: auto;
+        min-height: 0;
+}
 }
 
 @media only screen and (min-width: 780px) and (max-width:991px) {}
