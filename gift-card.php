@@ -1,5 +1,21 @@
 <?php include 'includes/header.php'; ?>
-<div class="gmain">
+<style>
+  .fields{
+    gap: 20px;
+  }
+  .specs {
+    width: unset;
+    min-width: unset;
+    flex: none;
+    padding-top: 0pc;
+}
+.specs div{
+  padding: 0px;
+}
+.h3.ln{
+  padding: 0px;
+}
+</style>
   <section class="stage" id="stage" data-tone="dark" aria-labelledby="title">
     <div class="room" id="room">
       <img class="ldimg on" src="./assets/site-assest/img/gift-card-home-and-garden.webp" width="1920" height="1600" alt="A lit floor lamp and a leather armchair against an oxblood wall" fetchpriority="high" style="--x: 50%; --y: 50; --xm: 100%; transform: translate3d(0px, 0px, 0px);">
@@ -382,5 +398,4 @@
       </li>
     </ul>
   </section>
-</div>
 <?php include 'includes/footer.php'; ?>

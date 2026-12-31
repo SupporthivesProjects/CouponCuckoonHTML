@@ -83,10 +83,10 @@
         <script src="uiframe/js/flickity.pkgd.min.js"></script>   
         <script src="uiframe/js/aos.js"></script>
         <script src="./uiframe/js/home-js.js"></script>
-        <script src="assets/site-assest/js/catalogue.js"></script>
-        <script src="assets/site-assest/js/site.js"></script>
-        <script src="assets/site-assest/js/logos.js"></script>
         <script src="assets/site-assest/js/home.js"></script>
+        <script src="assets/site-assest/js/catalogue.js"></script>
+        <script src="assets/site-assest/js/logos.js"></script>
+        <script src="assets/site-assest/js/site.js"></script>
         <script src="assets/site-assest/js/card.js"></script>
        <script>
             (function () {
