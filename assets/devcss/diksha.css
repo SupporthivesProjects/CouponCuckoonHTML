@@ -11,3 +11,46 @@
         padding: 24px var(--gg-gut) 48px !important;
     }
 }
+
+
+.fields1{
+    margin: 0px !important;
+}
+
+.btn1{
+    border-radius: unset !important;
+}
+
+.card1{
+    border-radius: unset !important;
+}
+
+.ttl{
+    padding: 0px !important;
+}
+
+.signup-check{
+    padding: 0px !important;
+}
+
+.pair1{
+    height: auto !important;
+}
+
+@media (max-width: 760px) {
+    .fields1{
+        gap:20px !important;
+    }
+
+    .note1{
+        display: block !important;
+    }
+
+    .pic1 img{
+        object-position: unset;
+    }
+
+    .pic2 img{
+        object-position: 20% 50%;
+    }
+}
