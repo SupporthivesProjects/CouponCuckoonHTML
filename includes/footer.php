@@ -223,26 +223,19 @@
         <script>
             window.addEventListener('load', () => {
                 const banner = document.getElementById('ck');
-                let consent = { analytics: false };
-                let saved = null;
-                try { saved = JSON.parse(localStorage.getItem('consent')); } catch {}
+                const saved = sessionStorage.getItem('analytics'); // "true", "false" or null
 
-                if (typeof saved?.analytics === 'boolean') {
-                    consent = saved;
+                if (saved === 'true' || saved === 'false') {
                     banner.classList.remove('on');
-                } 
-                else {
+                } else {
                     setTimeout(() => banner.classList.add('on'), 2000);
                 }
 
-                banner.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+                banner.querySelectorAll('[data-all]').forEach(btn => btn.addEventListener('click', () => {
+                    const analytics = btn.dataset.all === '1';
+                    sessionStorage.setItem('analytics', analytics);
                     banner.inert = true;
-
-                    if (btn.hasAttribute('data-all')) {
-                    consent = { analytics: btn.dataset.all === '1' };
-                    try { localStorage.setItem('consent', JSON.stringify(consent)); } catch {}
-                      banner.classList.remove('on');
-                    }
+                    banner.classList.remove('on');
                 }));
             });
         </script>
