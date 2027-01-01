@@ -1741,3 +1741,11 @@ body:has(#about-page) .menu-links a[href="about.php"] {
 body:has(#top, #about-page) .ck {
   overflow: visible;
 }
+
+
+/* About: shop.css also styles a class called .shop (the gift card list) and loads after this file.
+   Keep its padding and position off the About card that has the same name. */
+#about-page .shop {
+  position: static;
+  padding: 0;
+}

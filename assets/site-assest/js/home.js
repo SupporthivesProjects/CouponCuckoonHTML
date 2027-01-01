@@ -1,4 +1,8 @@
 (function () {
+  // site.js makes window.CC. If the footer loads this file first, wait for site.js to say it is ready
+  if (window.CC) home(); else document.addEventListener('cc:ready', home, { once: true });
+
+  function home() {
   var C = window.CC, $ = C.$, $$ = C.$$, clamp = C.clamp, span = C.span, still = C.still;
   if (!$('#ring')) return; // the footer loads this file on every page; it only runs on Home
   var mobile = function () { return innerWidth <= 760; };
@@ -167,4 +171,5 @@
     requestAnimationFrame(function () { requestAnimationFrame(function () { document.body.classList.add('run'); copy.classList.add('in'); }); });
   });
   frameHero();
+  }
 })();
